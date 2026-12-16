@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexJEE Maths — Quadratic Equations Interactive Prep</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Smooth range slider */
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+            ∑
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight">ApexJEE Maths</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                Quadratic Equations
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">IIT-JEE Main &amp; Advanced Concept + Practice Engine</p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="header-score-pill" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">
+            <span class="text-slate-400">Session Score:</span>
+            <span id="header-score-val" class="font-bold text-indigo-600 font-mono">0</span>
+          </div>
+          <button onclick="openSyllabusModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>Syllabus (26)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto pb-0 -mb-px no-scrollbar" aria-label="Main Tabs">
+        <button data-tab="theory" onclick="switchTab('theory')" class="nav-tab whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition">
+          1. Theory &amp; Visuals
+        </button>
+        <button data-tab="practice" onclick="switchTab('practice')" class="nav-tab whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition">
+          2. Practice Arena (50 Qs)
+        </button>
+        <button data-tab="pyq" onclick="switchTab('pyq')" class="nav-tab whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition">
+          3. PYQ &amp; Exam Vault (14 Qs)
+        </button>
+        <button data-tab="insights" onclick="switchTab('insights')" class="nav-tab whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition">
+          4. Performance Insights
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: THEORY & VISUALS                                 -->
+    <!-- ======================================================= -->
+    <section id="tab-theory" class="tab-panel space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2">
+            Algebra &bull; High-Yield Chapter (1–2 Qs in JEE Main &amp; Adv)
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Quadratic Equations</h1>
+          <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+            Master discriminant analysis, Vieta's symmetric identities, graphical location of roots, and Newton's sums—then test yourself in the 50-question Original Practice Arena or the separate PYQ Vault.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchTab('practice')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+            Start Practicing (50 Qs) &rarr;
+          </button>
+          <button onclick="switchTab('pyq')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+            Open PYQ Vault
+          </button>
+        </div>
+      </div>
+
+      <!-- Card A & B Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Card A: Standard Form & Nature of Roots -->
+        <article id="theory-foundations" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">1. Standard Form &amp; Nature of Roots</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Foundations</span>
+          </div>
+          <p class="text-sm text-slate-600">
+            A quadratic equation has the form $ax^2 + bx + c = 0$ with $a \neq 0$. Its roots are given by:
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-center">
+            $$x = \frac{-b \pm \sqrt{D}}{2a}, \quad \text{where } D = b^2 - 4ac$$
+          </div>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="text-indigo-600 font-bold">&bull;</span>
+              <span><strong>Real Coefficients ($a,b,c \in \mathbb{R}$):</strong> $D > 0 \implies$ real &amp; distinct; $D = 0 \implies$ real &amp; equal ($x = -\frac{b}{2a}$); $D < 0 \implies$ non-real complex conjugates $p \pm iq$.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-indigo-600 font-bold">&bull;</span>
+              <span><strong>Rational Coefficients ($a,b,c \in \mathbb{Q}$):</strong> If $D$ is a perfect square of a rational number, roots are rational. Otherwise, irrational roots occur in conjugate pairs $p \pm \sqrt{q}$.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-indigo-600 font-bold">&bull;</span>
+              <span><strong>Always Positive / Negative:</strong> $ax^2+bx+c > 0 \ \forall x \in \mathbb{R} \iff a > 0 \text{ and } D < 0$. Similarly, $ax^2+bx+c < 0 \ \forall x \in \mathbb{R} \iff a < 0 \text{ and } D < 0$.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card B: Vieta's Formulas -->
+        <article id="theory-vieta" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">2. Vieta's Formulas &amp; Symmetric Expressions</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">High Frequency</span>
+          </div>
+          <p class="text-sm text-slate-600">
+            If $\alpha$ and $\beta$ are the roots of $ax^2 + bx + c = 0$, then:
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 mb-1">Sum of Roots</div>
+              $$\alpha + \beta = -\frac{b}{a}$$
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 mb-1">Product of Roots</div>
+              $$\alpha\beta = \frac{c}{a}$$
+            </div>
+          </div>
+          <div class="space-y-2 text-sm text-slate-700 bg-indigo-50/50 rounded-xl p-4 border border-indigo-100">
+            <div class="font-semibold text-indigo-900 text-xs uppercase tracking-wider">Essential JEE Identities</div>
+            <div>&bull; $\alpha^2 + \beta^2 = (\alpha+\beta)^2 - 2\alpha\beta$</div>
+            <div>&bull; $|\alpha - \beta| = \sqrt{(\alpha+\beta)^2 - 4\alpha\beta} = \frac{\sqrt{D}}{|a|}$</div>
+            <div>&bull; $\alpha^3 + \beta^3 = (\alpha+\beta)^3 - 3\alpha\beta(\alpha+\beta)$</div>
+            <div>&bull; Forming equation from roots: $x^2 - (\text{Sum})x + (\text{Product}) = 0$</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card C: Interactive Parabola & Location of Roots Lab -->
+      <article id="theory-lab" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">3. Interactive Parabola &amp; Location of Roots Lab</h2>
+            <p class="text-sm text-slate-600">Adjust $a, b, c$ and reference point $k$ to visualize JEE Location of Roots conditions live.</p>
+          </div>
+          <button onclick="resetParabolaLab()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            Reset Sliders
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Canvas Container -->
+          <div class="lg:col-span-7 space-y-3">
+            <div id="parabola-canvas-wrap" class="w-full h-72 sm:h-80 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
+              <canvas id="parabolaCanvas" class="w-full h-full block"></canvas>
+            </div>
+            <!-- Live Status Badges -->
+            <div id="lab-badges" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Controls & Live Readout -->
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div id="lab-equation-display" class="text-center font-mono text-sm font-semibold text-indigo-700 bg-white py-2 px-3 rounded-lg border border-slate-200">
+              f(x) = 1x² - 4x + 3
+            </div>
+
+            <!-- Sliders -->
+            <div class="space-y-3 text-sm">
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 mb-1">
+                  <span>Coefficient <strong>a</strong></span>
+                  <span id="val-a" class="font-mono text-indigo-600">1</span>
+                </div>
+                <input id="slider-a" type="range" min="-5" max="5" step="0.5" value="1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 mb-1">
+                  <span>Coefficient <strong>b</strong></span>
+                  <span id="val-b" class="font-mono text-indigo-600">-4</span>
+                </div>
+                <input id="slider-b" type="range" min="-10" max="10" step="0.5" value="-4" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 mb-1">
+                  <span>Coefficient <strong>c</strong></span>
+                  <span id="val-c" class="font-mono text-indigo-600">3</span>
+                </div>
+                <input id="slider-c" type="range" min="-10" max="10" step="0.5" value="3" class="w-full" />
+              </div>
+              <div class="pt-2 border-t border-slate-200">
+                <div class="flex justify-between font-medium text-slate-700 mb-1">
+                  <span>Reference Line <strong>x = k</strong></span>
+                  <span id="val-k" class="font-mono text-rose-600">2</span>
+                </div>
+                <input id="slider-k" type="range" min="-5" max="5" step="0.5" value="2" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Live Metrics -->
+            <div id="lab-metrics" class="grid grid-cols-2 gap-2 text-xs font-mono bg-white p-3 rounded-lg border border-slate-200 text-slate-700">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card D: Common Roots, Transformations & Newton's Sums -->
+      <article id="theory-common-newton" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900">4. Common Roots, Transformations &amp; Newton's Sums</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">JEE Advanced Favorite</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-slate-900">Common Roots</h3>
+            <p class="text-slate-600">For $a_1x^2+b_1x+c_1=0$ and $a_2x^2+b_2x+c_2=0$:</p>
+            <p class="text-slate-700"><strong>Both roots common:</strong> $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$.</p>
+            <p class="text-slate-700"><strong>One root common:</strong> Eliminate $x^2$ to find $\alpha$, then plug back. Condition: $(c_1a_2 - c_2a_1)^2 = (b_1c_2 - b_2c_1)(a_1b_2 - a_2b_1)$.</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-slate-900">Transformation of Roots</h3>
+            <p class="text-slate-600">If $f(x)=0$ has roots $\alpha, \beta$, the equation with roots:</p>
+            <ul class="space-y-1 text-slate-700">
+              <li>&bull; $-\alpha, -\beta \implies f(-x)=0$</li>
+              <li>&bull; $1/\alpha, 1/\beta \implies f(1/x)=0$</li>
+              <li>&bull; $\alpha+k, \beta+k \implies f(x-k)=0$</li>
+              <li>&bull; $k\alpha, k\beta \implies f(x/k)=0$</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-slate-900">Newton's Sums</h3>
+            <p class="text-slate-600">Let $S_n = \alpha^n \pm \beta^n$. Since $a\alpha^2 + b\alpha + c = 0$, multiplying by $\alpha^{n-2}$ gives:</p>
+            <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+              $$a S_n + b S_{n-1} + c S_{n-2} = 0$$
+            </div>
+            <p class="text-xs text-slate-500">Eliminates computing high powers explicitly!</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card E & F Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Card E: Multiple Approaches & Use Cases -->
+        <article id="theory-approaches" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">5. Multiple Approaches &amp; Practical Scenarios</h2>
+          <p class="text-sm text-slate-600">
+            <strong>Problem:</strong> Find $a$ so that $x^2 - 2ax + a^2 + a - 3 = 0$ has both roots strictly less than $3$.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold text-slate-800">Algebraic Approach</div>
+              <p class="text-slate-600">Compute explicit roots: $x = a \pm \sqrt{3-a}$.</p>
+              <p class="text-slate-600">Require $3-a \ge 0$ and larger root $a + \sqrt{3-a} < 3 \implies \sqrt{3-a} < 3-a$.</p>
+              <p class="text-slate-700 font-medium">Thus $3-a > 1 \implies a < 2$.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-1.5">
+              <div class="font-bold text-indigo-900">Graphical Approach (Faster)</div>
+              <p class="text-slate-700">1. $D \ge 0 \implies a \le 3$</p>
+              <p class="text-slate-700">2. Vertex $-\frac{b}{2a} = a < 3$</p>
+              <p class="text-slate-700">3. $f(3) = (a-2)(a-3) > 0 \implies a < 2$ or $a > 3$</p>
+              <p class="text-indigo-800 font-semibold">Intersection: $a < 2$.</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>Real-World Applications:</strong> Projectile trajectory $y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}$ (finding range/time of flight via roots) and Profit Optimization (finding maximum profit at the parabola's vertex $x = -\frac{b}{2a}$).
+          </div>
+        </article>
+
+        <!-- Card F: Common JEE Traps Checklist -->
+        <article id="theory-traps" class="bg-white rounded-2xl border border-rose-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-rose-900">6. Common JEE Traps Checklist</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">Avoid -1 Penalties</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="p-3 rounded-xl bg-rose-50/50 border border-rose-100">
+              <strong class="text-rose-800">Trap 1 — Degenerate Case ($a = 0$):</strong> If the leading coefficient contains a parameter (e.g., $(k-1)x^2 + \dots = 0$), always test $k=1$ separately! The equation becomes linear.
+            </li>
+            <li class="p-3 rounded-xl bg-rose-50/50 border border-rose-100">
+              <strong class="text-rose-800">Trap 2 — Squaring Extraneous Roots:</strong> Squaring both sides of $\sqrt{f(x)} = g(x)$ can introduce fake roots where $g(x) < 0$. Always verify in the original equation.
+            </li>
+            <li class="p-3 rounded-xl bg-rose-50/50 border border-rose-100">
+              <strong class="text-rose-800">Trap 3 — Non-Real Coefficients:</strong> Complex roots occur in conjugate pairs <em>only</em> when $a, b, c \in \mathbb{R}$. If $b$ or $c$ is complex, $p+iq$ does NOT guarantee $p-iq$.
+            </li>
+            <li class="p-3 rounded-xl bg-rose-50/50 border border-rose-100">
+              <strong class="text-rose-800">Trap 4 — Strict vs. Non-Strict Boundaries:</strong> "Strictly less than $k$" requires $f(k) > 0$ (not $\ge 0$), because $f(k)=0$ makes $k$ itself a root.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: PRACTICE ARENA (JEE CBT STYLE)                   -->
+    <!-- ======================================================= -->
+    <section id="tab-practice" class="tab-panel hidden space-y-5">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="filter-difficulty" onchange="applyPracticeFilters()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <select id="filter-format" onchange="applyPracticeFilters()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Formats</option>
+            <option value="SCQ">Single Correct (SCQ)</option>
+            <option value="MCQ">Multiple Correct (MCQ)</option>
+            <option value="Numerical">Numerical / Integer</option>
+            <option value="Paragraph">Paragraph</option>
+            <option value="Matrix Match">Matrix Match</option>
+          </select>
+          <select id="filter-subtopic" onchange="applyPracticeFilters()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Subtopics</option>
+            <option value="Vieta's Formulas">Vieta's Formulas</option>
+            <option value="Nature of Roots">Nature of Roots</option>
+            <option value="Location of Roots">Location of Roots</option>
+            <option value="Common Roots">Common Roots</option>
+            <option value="Newton's Sums">Newton's Sums</option>
+            <option value="Graph & Inequalities">Graph &amp; Inequalities</option>
+          </select>
+          <button onclick="resetPracticeFilters()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 px-2 py-1">
+            Reset
+          </button>
+        </div>
+
+        <!-- Timer & Score -->
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-mono font-semibold" title="Current Question Timer">
+            <span class="text-[10px] text-slate-400 uppercase font-sans">Q:</span>
+            <span id="question-timer">00:00</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-mono font-semibold" title="Total Session Timer">
+            <span class="text-[10px] text-slate-400 uppercase font-sans">Total:</span>
+            <span id="session-timer">00:00</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+            Score: <span id="arena-score" class="font-mono">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main CBT Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Question Card (Left 8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div id="question-container">
+            <!-- Dynamically rendered by JS -->
+          </div>
+        </div>
+
+        <!-- JEE Question Palette (Right 4 cols) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 lg:sticky lg:top-32">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">Original Practice Palette</h3>
+            <span id="palette-count" class="text-xs font-mono text-slate-500">50 Qs</span>
+          </div>
+
+          <div id="question-palette" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-80 overflow-y-auto pr-1">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <!-- Legend -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> Marked Review</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unattempted</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: PYQ & EXAM VAULT                                 -->
+    <!-- ======================================================= -->
+    <section id="tab-pyq" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-semibold mb-1.5">
+            Separate Exam Bank &bull; Independent from Practice Arena
+          </div>
+          <h2 class="text-xl font-bold text-slate-900">PYQ &amp; Exam Vault</h2>
+          <p class="text-sm text-slate-600">Solve authentic exam-tagged problems from JEE Advanced, JEE Main, IIT-JEE, AIEEE, IOQM/RMO, Boards &amp; Coaching-Grade patterns in a dedicated solver.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="pyq-exam-filter" onchange="renderPYQVault()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700">
+            <option value="All">All Exams</option>
+            <option value="JEE Advanced">JEE Advanced</option>
+            <option value="JEE Main">JEE Main</option>
+            <option value="IIT-JEE">IIT-JEE</option>
+            <option value="AIEEE">AIEEE</option>
+            <option value="IOQM / RMO">IOQM / RMO</option>
+            <option value="Boards">Boards</option>
+            <option value="Coaching-Grade">Coaching-Grade</option>
+          </select>
+          <select id="pyq-year-filter" onchange="renderPYQVault()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700">
+            <option value="All">All Years</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+            <option value="Older">2011 &amp; Earlier</option>
+          </select>
+          <select id="pyq-diff-filter" onchange="renderPYQVault()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700">
+            <option value="All">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="pyq-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: PERFORMANCE INSIGHTS & COURSE CORRECTION         -->
+    <!-- ======================================================= -->
+    <section id="tab-insights" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Performance Insights &amp; Course Correction</h2>
+          <p class="text-sm text-slate-600">Real-time analytics persisted in your browser's localStorage.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Scope Switcher -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+            <button id="scope-practice" onclick="setInsightsScope('practice')" class="px-3 py-1.5 rounded-lg transition">Practice (50)</button>
+            <button id="scope-pyq" onclick="setInsightsScope('pyq')" class="px-3 py-1.5 rounded-lg transition">PYQ Vault (14)</button>
+          </div>
+          <button onclick="loadSampleProgress()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold transition">
+            Load Sample Progress
+          </button>
+          <button onclick="resetAllProgress()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div id="insights-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <!-- Breakdowns -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-900">Accuracy &amp; Score by Difficulty</h3>
+          <div id="insights-difficulty" class="space-y-3"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-900">Mastery by Subtopic</h3>
+          <div id="insights-subtopic" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Mistake Pattern Radar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">Mistake Pattern Radar &amp; Course Correction Tips</h3>
+            <p class="text-sm text-slate-600">Automatically aggregates conceptual errors from your wrong submissions.</p>
+          </div>
+        </div>
+        <div id="insights-mistakes" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SYLLABUS ROADMAP MODAL ==================== -->
+  <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">IIT-JEE Mathematics Syllabus Roadmap (26 Chapters)</h2>
+          <p class="text-xs text-slate-500">Aligned with JEE Main &amp; JEE Advanced. Quadratic Equations is active in this prototype.</p>
+        </div>
+        <button onclick="closeSyllabusModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="syllabus-content" class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DEDICATED PYQ SOLVER MODAL ==================== -->
+  <div id="pyq-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">PYQ Solver</span>
+          <span id="pyq-modal-title" class="text-sm font-bold text-slate-800"></span>
+        </div>
+        <button onclick="closePYQModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="pyq-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Dynamically rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg transition-all"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>&copy; 2026 ApexJEE Maths &mdash; Static Prototype ready for GitHub Pages.</div>
+      <div>Built with Tailwind CSS &amp; KaTeX &bull; 100% Client-Side Persistence</div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =====================================================================
+       2. 50 ORIGINAL PRACTICE QUESTIONS (STRICTLY NO PYQs)
+       Easy: 14 (1-14) | Medium: 16 (15-30) | Hard: 12 (31-42) | Adv: 8 (43-50)
+       ===================================================================== */
+    const PRACTICE_QUESTIONS = [
+      // ==================== EASY (14 Qs: IDs 1-14) ====================
+      {
+        id: 1, difficulty: "Easy", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha$ and $\\beta$ are the roots of $x^2 - 7x + 10 = 0$, what is the value of $\\alpha^2 + \\beta^2$?",
+        options: [{ key: "A", text: "$29$" }, { key: "B", text: "$39$" }, { key: "C", text: "$49$" }, { key: "D", text: "$69$" }],
+        correct: "A",
+        hint: "Use $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$.",
+        solution: "$\\alpha + \\beta = 7$ and $\\alpha\\beta = 10$.<br/>$$\\alpha^2 + \\beta^2 = 7^2 - 2(10) = 49 - 20 = 29.$$",
+        tip: "Always write out the symmetric identity before substituting to avoid dropping the factor of 2.",
+        trapMap: {
+          "B": { category: "Formula Recall", msg: "You computed $(\\alpha+\\beta)^2 - \\alpha\\beta = 49 - 10 = 39$, forgetting the factor of $2$." },
+          "C": { category: "Conceptual Gap", msg: "You equated $\\alpha^2 + \\beta^2$ to $(\\alpha + \\beta)^2 = 49$, ignoring the cross term." },
+          "D": { category: "Sign Error", msg: "You added $2\\alpha\\beta$ instead of subtracting it ($49 + 20 = 69$)." }
+        }
+      },
+      {
+        id: 2, difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the value(s) of $k$ for which the quadratic equation $kx^2 - 8x + 16 = 0$ has real and equal roots.",
+        options: [{ key: "A", text: "$k = 1$" }, { key: "B", text: "$k = 0, 1$" }, { key: "C", text: "$k = -1$" }, { key: "D", text: "$k = 4$" }],
+        correct: "A",
+        hint: "Set $D = b^2 - 4ac = 0$, and remember $a \\neq 0$.",
+        solution: "$D = (-8)^2 - 4(k)(16) = 64 - 64k = 0 \\implies k = 1$. Since $k$ is the leading coefficient, $k = 0$ is invalid.",
+        tip: "Always verify $a \\neq 0$ when a parameter multiplies $x^2$.",
+        trapMap: {
+          "B": { category: "Degenerate Case (a=0)", msg: "If $k=0$, the equation becomes linear ($-8x+16=0$), not quadratic." },
+          "C": { category: "Sign Error", msg: "You likely used $b^2 + 4ac = 0$ instead of $b^2 - 4ac = 0$." },
+          "D": { category: "Formula Recall", msg: "Check $64 - 64k = 0 \\implies k = 1$." }
+        }
+      },
+      {
+        id: 3, difficulty: "Easy", format: "Numerical", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha$ and $\\beta$ are the roots of $x^2 - 9x + 14 = 0$, find the value of $|\\alpha - \\beta|$.",
+        correct: "5",
+        hint: "Use $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{|a|}$ or factorize.",
+        solution: "$(x - 7)(x - 2) = 0 \\implies \\alpha = 7, \\beta = 2$. Thus $|\\alpha - \\beta| = 5$.",
+        tip: "Memorize $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{|a|}$ for fast computation.",
+        trapMap: {
+          "25": { category: "Formula Recall", msg: "You computed $(\\alpha-\\beta)^2 = D = 25$ and forgot to take the square root." },
+          "9": { category: "Conceptual Gap", msg: "$9$ is the sum of roots, not the difference." }
+        }
+      },
+      {
+        id: 4, difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If one root of $x^2 + px + q = 0$ ($p, q \\in \\mathbb{R}$) is $3 - 2i$, then the value of $p + q$ is:",
+        options: [{ key: "A", text: "$7$" }, { key: "B", text: "$19$" }, { key: "C", text: "$-1$" }, { key: "D", text: "$11$" }],
+        correct: "A",
+        hint: "Real coefficients imply complex roots occur in conjugate pairs.",
+        solution: "Other root is $3 + 2i$. Sum $= -p = 6 \\implies p = -6$. Product $= q = 3^2 + 2^2 = 13$. Thus $p + q = -6 + 13 = 7$.",
+        tip: "Watch the minus sign in $\\alpha + \\beta = -b/a$ and remember $(a-ib)(a+ib) = a^2 + b^2$.",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "You took $p = +6$ instead of $p = -6$ ($6 + 13 = 19$)." },
+          "C": { category: "Sign Error", msg: "You computed $q = 9 - 4 = 5$ instead of $9 + 4 = 13$, forgetting $i^2 = -1$." },
+          "D": { category: "Formula Recall", msg: "Re-check both $p = -6$ and $q = 13$." }
+        }
+      },
+      {
+        id: 5, difficulty: "Easy", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $2x^2 - 5x + 1 = 0$, then $\\dfrac{1}{\\alpha} + \\dfrac{1}{\\beta}$ equals:",
+        options: [{ key: "A", text: "$5$" }, { key: "B", text: "$\\frac{5}{2}$" }, { key: "C", text: "$-5$" }, { key: "D", text: "$\\frac{1}{5}$" }],
+        correct: "A",
+        hint: "Combine into a single fraction: $\\frac{\\alpha + \\beta}{\\alpha\\beta}$.",
+        solution: "$\\alpha + \\beta = \\frac{5}{2}$ and $\\alpha\\beta = \\frac{1}{2}$. Therefore, $\\frac{\\alpha+\\beta}{\\alpha\\beta} = \\frac{5/2}{1/2} = 5$.",
+        tip: "Notice that $\\frac{1}{\\alpha} + \\frac{1}{\\beta} = -\\frac{b}{c}$ directly!",
+        trapMap: {
+          "B": { category: "Formula Recall", msg: "You only computed $\\alpha + \\beta = 5/2$ and forgot to divide by $\\alpha\\beta = 1/2$." },
+          "C": { category: "Sign Error", msg: "Sign error: $-b/c = -(-5)/1 = +5$." },
+          "D": { category: "Conceptual Gap", msg: "You inverted the final fraction." }
+        }
+      },
+      {
+        id: 6, difficulty: "Easy", format: "Numerical", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the $x$-coordinate of the vertex of the parabola $f(x) = 3x^2 - 12x + 7$.",
+        correct: "2",
+        hint: "The vertex of $ax^2 + bx + c$ lies at $x = -\\frac{b}{2a}$.",
+        solution: "$x = -\\frac{-12}{2(3)} = \\frac{12}{6} = 2$.",
+        tip: "Vertex $x = -b/(2a)$ is also where the derivative $f'(x) = 6x - 12 = 0$.",
+        trapMap: {
+          "-2": { category: "Sign Error", msg: "Forgot the negative sign in $-b/(2a)$." },
+          "4": { category: "Formula Recall", msg: "You used $-b/a$ instead of $-b/(2a)$." }
+        }
+      },
+      {
+        id: 7, difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "For what values of $k$ is $x^2 + 4x + k > 0$ for all $x \\in \\mathbb{R}$?",
+        options: [{ key: "A", text: "$k > 4$" }, { key: "B", text: "$k \\ge 4$" }, { key: "C", text: "$k < 4$" }, { key: "D", text: "$k > 16$" }],
+        correct: "A",
+        hint: "Since $a = 1 > 0$, we need $D < 0$ strictly.",
+        solution: "$D = 4^2 - 4(1)(k) = 16 - 4k < 0 \\implies 4k > 16 \\implies k > 4$.",
+        tip: "Strict positivity ($>0$) requires strict $D < 0$ so the parabola never touches the x-axis.",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $k = 4$, $(x+2)^2 = 0$ at $x = -2$, violating strict $> 0$." },
+          "C": { category: "Sign Error", msg: "Reversed the inequality while solving $16 - 4k < 0$." },
+          "D": { category: "Formula Recall", msg: "Forgot to divide by $4$ in $4ac$." }
+        }
+      },
+      {
+        id: 8, difficulty: "Easy", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "Which quadratic equation has roots $2$ and $-5$?",
+        options: [{ key: "A", text: "$x^2 + 3x - 10 = 0$" }, { key: "B", text: "$x^2 - 3x - 10 = 0$" }, { key: "C", text: "$x^2 + 3x + 10 = 0$" }, { key: "D", text: "$x^2 - 7x + 10 = 0$" }],
+        correct: "A",
+        hint: "Use $x^2 - (\\text{Sum})x + (\\text{Product}) = 0$.",
+        solution: "Sum $= 2 + (-5) = -3$, Product $= 2(-5) = -10$.<br/>Equation: $x^2 - (-3)x + (-10) = x^2 + 3x - 10 = 0$.",
+        tip: "Quickly plug in $x = 2$ to verify: $4 + 6 - 10 = 0$.",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "Used $x^2 + (\\text{Sum})x + \\text{Product} = 0$ instead of subtracting the Sum." },
+          "C": { category: "Sign Error", msg: "Product of $2$ and $-5$ is $-10$, not $+10$." },
+          "D": { category: "Sign Error", msg: "Treated roots as $+2$ and $+5$." }
+        }
+      },
+      {
+        id: 9, difficulty: "Easy", format: "Numerical", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 4x + 2 = 0$, find the value of $\\alpha^3 + \\beta^3$.",
+        correct: "40",
+        hint: "Use $\\alpha^3 + \\beta^3 = (\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta)$.",
+        solution: "$\\alpha + \\beta = 4, \\alpha\\beta = 2$.<br/>$$\\alpha^3 + \\beta^3 = 4^3 - 3(2)(4) = 64 - 24 = 40.$$",
+        tip: "Double-check the $-3\\alpha\\beta(\\alpha+\\beta)$ term—don't forget to multiply by $(\\alpha+\\beta)$.",
+        trapMap: {
+          "58": { category: "Formula Recall", msg: "You computed $64 - 3(2) = 58$, forgetting to multiply by $(\\alpha+\\beta) = 4$." },
+          "88": { category: "Sign Error", msg: "You added $24$ instead of subtracting it." }
+        }
+      },
+      {
+        id: 10, difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "What is the nature of the roots of $x^2 - 2x + 5 = 0$?",
+        options: [
+          { key: "A", text: "Non-real complex conjugates" },
+          { key: "B", text: "Real and distinct" },
+          { key: "C", text: "Real and equal" },
+          { key: "D", text: "Rational and distinct" }
+        ],
+        correct: "A",
+        hint: "Compute $D = b^2 - 4ac$.",
+        solution: "$D = (-2)^2 - 4(1)(5) = 4 - 20 = -16 < 0$. Since coefficients are real, roots are non-real complex conjugates.",
+        tip: "$D < 0$ with real coefficients always implies complex conjugates.",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "$D = 4 - 20 = -16 < 0$, not positive." },
+          "C": { category: "Formula Recall", msg: "$D = -16 \\neq 0$." },
+          "D": { category: "Conceptual Gap", msg: "Negative discriminant means no real (or rational) roots exist." }
+        }
+      },
+      {
+        id: 11, difficulty: "Easy", format: "SCQ", subtopic: "Common Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the common root of $x^2 - 5x + 6 = 0$ and $x^2 - 7x + 12 = 0$.",
+        options: [{ key: "A", text: "$3$" }, { key: "B", text: "$2$" }, { key: "C", text: "$4$" }, { key: "D", text: "$-3$" }],
+        correct: "A",
+        hint: "Subtract the two equations to eliminate $x^2$.",
+        solution: "Subtracting: $2x - 6 = 0 \\implies x = 3$. Check: $9 - 15 + 6 = 0$ and $9 - 21 + 12 = 0$.",
+        tip: "Eliminating $x^2$ by subtraction is the fastest way to isolate a single common root.",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "$x = 2$ satisfies the first equation but not the second ($4 - 14 + 12 = 2 \\neq 0$)." },
+          "C": { category: "Conceptual Gap", msg: "$x = 4$ satisfies the second equation but not the first." },
+          "D": { category: "Sign Error", msg: "Check the sign in $2x - 6 = 0 \\implies x = +3$." }
+        }
+      },
+      {
+        id: 12, difficulty: "Easy", format: "Numerical", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the minimum value of $f(x) = x^2 - 6x + 11$ for $x \\in \\mathbb{R}$.",
+        correct: "2",
+        hint: "Complete the square or use $-\\frac{D}{4a}$.",
+        solution: "$f(x) = (x - 3)^2 + 2 \\ge 2$. Minimum value is $2$ (attained at $x = 3$).",
+        tip: "Completing the square immediately reveals both the vertex and minimum value.",
+        trapMap: {
+          "3": { category: "Conceptual Gap", msg: "$x = 3$ is where the minimum occurs; the minimum VALUE is $f(3) = 2$." },
+          "11": { category: "Conceptual Gap", msg: "$11$ is the y-intercept $f(0)$, not the minimum value." }
+        }
+      },
+      {
+        id: 13, difficulty: "Easy", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If one root of $x^2 - 12x + k = 0$ is double the other, find the value of $k$.",
+        options: [{ key: "A", text: "$32$" }, { key: "B", text: "$16$" }, { key: "C", text: "$36$" }, { key: "D", text: "$24$" }],
+        correct: "A",
+        hint: "Let the roots be $\\alpha$ and $2\\alpha$.",
+        solution: "Sum: $\\alpha + 2\\alpha = 3\\alpha = 12 \\implies \\alpha = 4$.<br/>Product: $k = \\alpha(2\\alpha) = 2(4^2) = 32$.",
+        tip: "Represent roots in ratio $m:n$ as $m\\alpha$ and $n\\alpha$.",
+        trapMap: {
+          "B": { category: "Formula Recall", msg: "You computed $\\alpha^2 = 16$ and forgot the factor of $2$ in $2\\alpha^2$." },
+          "C": { category: "Conceptual Gap", msg: "$k = 36$ gives equal roots ($6, 6$), not double." },
+          "D": { category: "Formula Recall", msg: "Re-check $2(4^2) = 32$." }
+        }
+      },
+      {
+        id: 14, difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "The roots of $x^2 - 2\\sqrt{3}x + 3 = 0$ are:",
+        options: [
+          { key: "A", text: "Real and equal" },
+          { key: "B", text: "Rational and equal" },
+          { key: "C", text: "Real and distinct" },
+          { key: "D", text: "Non-real complex" }
+        ],
+        correct: "A",
+        hint: "Compute $D$ and check whether the root itself is rational or irrational.",
+        solution: "$D = (-2\\sqrt{3})^2 - 4(1)(3) = 12 - 12 = 0$. The repeated root is $x = \\sqrt{3}$, which is real (and irrational), not rational.",
+        tip: "$D = 0$ guarantees rational roots ONLY when coefficients are rational!",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "The root is $\\sqrt{3}$, which is irrational because the coefficient $-2\\sqrt{3}$ is irrational." },
+          "C": { category: "Formula Recall", msg: "$(2\\sqrt{3})^2 = 12$, so $D = 12 - 12 = 0$." },
+          "D": { category: "Sign Error", msg: "$D = 0 \\ge 0$, so roots are real." }
+        }
+      },
+
+      // ==================== MEDIUM (16 Qs: IDs 15-30) ====================
+      {
+        id: 15, difficulty: "Medium", format: "SCQ", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "The number of distinct real solutions of $x^2 - 7|x| + 12 = 0$ is:",
+        options: [{ key: "A", text: "$4$" }, { key: "B", text: "$2$" }, { key: "C", text: "$0$" }, { key: "D", text: "$3$" }],
+        correct: "A",
+        hint: "Substitute $t = |x| \\ge 0$.",
+        solution: "$t^2 - 7t + 12 = 0 \\implies (t-3)(t-4) = 0 \\implies |x| = 3, 4 \\implies x = \\pm 3, \\pm 4$. Total $= 4$.",
+        tip: "Each positive solution for $|x|$ yields two real solutions for $x$.",
+        trapMap: {
+          "B": { category: "Incomplete Expansion", msg: "You stopped at $|x| = 3, 4$ without expanding to $x = \\pm 3, \\pm 4$." },
+          "C": { category: "Conceptual Gap", msg: "Both $t = 3, 4$ are positive, so real solutions exist." },
+          "D": { category: "Incomplete Expansion", msg: "Only $|x| = 0$ gives 1 root; positive values give 2 each." }
+        }
+      },
+      {
+        id: 16, difficulty: "Medium", format: "SCQ", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "The number of real solutions of $x^2 + 3|x| + 2 = 0$ is:",
+        options: [{ key: "A", text: "$0$" }, { key: "B", text: "$2$" }, { key: "C", text: "$4$" }, { key: "D", text: "$1$" }],
+        correct: "A",
+        hint: "Can a sum of non-negative terms plus $2$ ever equal zero?",
+        solution: "Since $x^2 \\ge 0$ and $3|x| \\ge 0$, we have $x^2 + 3|x| + 2 \\ge 2 > 0$ for all $x \\in \\mathbb{R}$. Hence $0$ real solutions.",
+        tip: "Always check if $t = |x| \\ge 0$ before counting solutions!",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "Factoring gives $|x| = -1, -2$, both impossible since $|x| \\ge 0$." },
+          "C": { category: "Conceptual Gap", msg: "Absolute value $|x|$ can never be negative." },
+          "D": { category: "Conceptual Gap", msg: "The LHS is always $\\ge 2$." }
+        }
+      },
+      {
+        id: 17, difficulty: "Medium", format: "Numerical", subtopic: "Common Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $x^2 + ax + 10 = 0$ and $x^2 + bx + 15 = 0$ have $x = 5$ as a common root, find the value of $a - b$.",
+        correct: "1",
+        hint: "Subtract the two equations and plug in $x = 5$.",
+        solution: "Subtracting the second from the first: $(a - b)x - 5 = 0$. At $x = 5$, $5(a - b) = 5 \\implies a - b = 1$.",
+        tip: "Subtracting equations with identical $x^2$ coefficients instantly relates $(a-b)$ to the common root.",
+        trapMap: {
+          "-1": { category: "Sign Error", msg: "You computed $b - a = -1$ instead of $a - b = 1$." },
+          "5": { category: "Formula Recall", msg: "Forgot to divide by $x = 5$ in $5(a-b) = 5$." }
+        }
+      },
+      {
+        id: 18, difficulty: "Medium", format: "MCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "For the inequality $(m - 2)x^2 - 2(m - 2)x + 3 > 0$ to hold for <strong>all</strong> $x \\in \\mathbb{R}$, which values of $m$ are valid? <em>(Select all that apply)</em>",
+        options: [{ key: "A", text: "$m = 2$" }, { key: "B", text: "$m = 5$" }, { key: "C", text: "$m = 4$" }, { key: "D", text: "$m = 1$" }],
+        correct: ["A", "C"],
+        hint: "Test $m = 2$ separately! Then apply $m - 2 > 0$ and $D < 0$.",
+        solution: "Case 1 ($m = 2$): $0x^2 - 0x + 3 = 3 > 0$, TRUE for all $x \\in \\mathbb{R}$!<br/>Case 2 ($m > 2$): $D = 4(m-2)^2 - 12(m-2) = 4(m-2)(m-5) < 0 \\implies 2 < m < 5$.<br/>Combining: $m \\in [2, 5)$. Thus $m = 2$ and $m = 4$ are valid.",
+        tip: "Never skip the degenerate $a = 0$ check—here $m = 2$ actually WORKS!",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $m = 5$, $D = 0$, so the expression equals $0$ at $x = 1$ (not strictly $> 0$)." },
+          "D": { category: "Sign Error", msg: "At $m = 1$, leading coefficient is $-1 < 0$, so the parabola opens downward." }
+        }
+      },
+      {
+        id: 19, difficulty: "Medium", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 3x + 1 = 0$, find the quadratic equation whose roots are $\\alpha + 2$ and $\\beta + 2$.",
+        options: [
+          { key: "A", text: "$x^2 - 7x + 11 = 0$" },
+          { key: "B", text: "$x^2 + x - 1 = 0$" },
+          { key: "C", text: "$x^2 - 7x + 5 = 0$" },
+          { key: "D", text: "$x^2 - 5x + 11 = 0$" }
+        ],
+        correct: "A",
+        hint: "Replace $x$ with $(x - 2)$ in the original equation.",
+        solution: "$(x - 2)^2 - 3(x - 2) + 1 = (x^2 - 4x + 4) - (3x - 6) + 1 = x^2 - 7x + 11 = 0$.",
+        tip: "To shift roots by $+k$, substitute $x \\to x - k$ into $f(x) = 0$.",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "You replaced $x$ with $(x + 2)$ instead of $(x - 2)$." },
+          "C": { category: "Sign Error", msg: "Sign error in expanding $-3(x - 2) = -3x + 6$." },
+          "D": { category: "Formula Recall", msg: "New sum is $(\\alpha+2)+(\\beta+2) = 3 + 4 = 7$, not $5$." }
+        }
+      },
+      {
+        id: 20, difficulty: "Medium", format: "Numerical", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the sum of all real roots of $|x - 2|^2 + |x - 2| - 6 = 0$.",
+        correct: "4",
+        hint: "Let $t = |x - 2| \\ge 0$.",
+        solution: "$(t + 3)(t - 2) = 0 \\implies t = 2$ (since $t \\ge 0$).<br/>$|x - 2| = 2 \\implies x - 2 = \\pm 2 \\implies x = 4, 0$. Sum $= 4 + 0 = 4$.",
+        tip: "Discard negative roots for $t = |x - 2|$ before solving for $x$.",
+        trapMap: {
+          "2": { category: "Incomplete Expansion", msg: "You only took $t = 2$ as the answer instead of solving $|x - 2| = 2$." },
+          "0": { category: "Sign Error", msg: "The roots are $4$ and $0$, whose sum is $4$." }
+        }
+      },
+      {
+        id: 21, difficulty: "Medium", format: "SCQ", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find all values of $k$ for which both roots of $x^2 - 2kx + k^2 - 1 = 0$ are strictly positive.",
+        options: [{ key: "A", text: "$k > 1$" }, { key: "B", text: "$k \\ge 1$" }, { key: "C", text: "$k > 0$" }, { key: "D", text: "$k > -1$" }],
+        correct: "A",
+        hint: "Factor the quadratic directly! Notice $(x - k)^2 - 1 = 0$.",
+        solution: "$(x - k)^2 = 1 \\implies x = k - 1$ and $x = k + 1$. For both roots $> 0$, the smaller root $k - 1 > 0 \\implies k > 1$.",
+        tip: "Always check if a parametric quadratic factors cleanly before applying Location of Roots.",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $k = 1$, the roots are $0$ and $2$; $0$ is not strictly positive." },
+          "C": { category: "Conceptual Gap", msg: "For $k = 0.5$, the roots are $-0.5$ and $1.5$ (not both positive)." },
+          "D": { category: "Conceptual Gap", msg: "You required $k + 1 > 0$ instead of $k - 1 > 0$." }
+        }
+      },
+      {
+        id: 22, difficulty: "Medium", format: "MCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 4x + 1 = 0$, which of the following are true? <em>(Select all that apply)</em>",
+        options: [
+          { key: "A", text: "$\\alpha^2 + \\beta^2 = 14$" },
+          { key: "B", text: "$\\alpha^3 + \\beta^3 = 52$" },
+          { key: "C", text: "$\\frac{1}{\\alpha} + \\frac{1}{\\beta} = 4$" },
+          { key: "D", text: "$|\\alpha - \\beta| = 4$" }
+        ],
+        correct: ["A", "B", "C"],
+        hint: "Use $\\alpha + \\beta = 4$ and $\\alpha\\beta = 1$.",
+        solution: "(A) $16 - 2 = 14$ (True).<br/>(B) $64 - 3(1)(4) = 52$ (True).<br/>(C) $\\frac{4}{1} = 4$ (True).<br/>(D) $|\\alpha - \\beta| = \\sqrt{16 - 4} = 2\\sqrt{3} \\neq 4$ (False).",
+        tip: "Check each option systematically in MCQ questions to avoid partial misses.",
+        trapMap: {
+          "D": { category: "Formula Recall", msg: "$|\\alpha - \\beta| = \\sqrt{D} = \\sqrt{12} = 2\\sqrt{3}$, not $4$." }
+        }
+      },
+      {
+        id: 23, difficulty: "Medium", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $a, b, c \\in \\mathbb{R}$ ($a \\neq 0$) and $a + b + c = 0$, then the roots of $ax^2 + bx + c = 0$ are always:",
+        options: [
+          { key: "A", text: "Real" },
+          { key: "B", text: "Equal" },
+          { key: "C", text: "Both positive" },
+          { key: "D", text: "Non-real" }
+        ],
+        correct: "A",
+        hint: "Plug $x = 1$ into the equation.",
+        solution: "At $x = 1$, $a(1)^2 + b(1) + c = a + b + c = 0$. So $x = 1$ is always a real root, and the other root is $c/a \\in \\mathbb{R}$.",
+        tip: "Spotting $a+b+c=0 \\implies x=1$ (and $a-b+c=0 \\implies x=-1$) is a classic JEE shortcut.",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "Roots are $1$ and $c/a$, equal only if $c = a$." },
+          "C": { category: "Conceptual Gap", msg: "If $c/a < 0$, the second root is negative." },
+          "D": { category: "Conceptual Gap", msg: "$x = 1$ is always a real root." }
+        }
+      },
+      {
+        id: 24, difficulty: "Medium", format: "Numerical", subtopic: "Newton's Sums", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 5x + 2 = 0$ and $S_n = \\alpha^n + \\beta^n$, find the value of $S_3$.",
+        correct: "95",
+        hint: "Use Newton's recurrence $S_n = 5S_{n-1} - 2S_{n-2}$.",
+        solution: "$S_0 = 2, S_1 = 5$.<br/>$S_2 = 5(5) - 2(2) = 21$.<br/>$S_3 = 5(21) - 2(5) = 105 - 10 = 95$.",
+        tip: "Newton's recurrence avoids messy cube expansions.",
+        trapMap: {
+          "115": { category: "Sign Error", msg: "You added $2S_1$ instead of subtracting it ($105 + 10 = 115$)." },
+          "100": { category: "Formula Recall", msg: "Check $S_2 = 25 - 4 = 21$ and $S_3 = 5(21) - 10 = 95$." }
+        }
+      },
+      {
+        id: 25, difficulty: "Medium", format: "SCQ", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the range of $y = \\dfrac{x^2 + x + 1}{x^2 - x + 1}$ for all real $x$.",
+        options: [
+          { key: "A", text: "$\\left[\\frac{1}{3}, 3\\right]$" },
+          { key: "B", text: "$\\left(\\frac{1}{3}, 3\\right)$" },
+          { key: "C", text: "$[1, 3]$" },
+          { key: "D", text: "$[-3, 3]$" }
+        ],
+        correct: "A",
+        hint: "Cross-multiply to form a quadratic in $x$ and set $D \\ge 0$.",
+        solution: "$(y-1)x^2 - (y+1)x + (y-1) = 0$.<br/>For $x \\in \\mathbb{R}$, $D = (y+1)^2 - 4(y-1)^2 \\ge 0 \\implies (3y - 1)(3 - y) \\ge 0 \\implies y \\in [\\frac{1}{3}, 3]$. (Also $y=1$ is attained at $x=0$.)",
+        tip: "For rational quadratic ranges, always check the $y$-value that makes the $x^2$ coefficient zero!",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "$y = 3$ is attained at $x = 1$ and $y = 1/3$ at $x = -1$, so endpoints are included." },
+          "C": { category: "Conceptual Gap", msg: "At $x = -1$, $y = 1/3 < 1$." },
+          "D": { category: "Sign Error", msg: "Both numerator and denominator are always positive ($D < 0$), so $y > 0$." }
+        }
+      },
+      {
+        id: 26, difficulty: "Medium", format: "Numerical", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the number of real roots of the equation $\\sqrt{x + 6} = x$.",
+        correct: "1",
+        hint: "Square both sides, then verify each root in the ORIGINAL equation ($x \\ge 0$).",
+        solution: "Squaring gives $x + 6 = x^2 \\implies (x - 3)(x + 2) = 0 \\implies x = 3, -2$.<br/>Since $\\sqrt{x+6} \\ge 0$, we need $x \\ge 0$. Thus $x = -2$ is extraneous; only $x = 3$ is valid.",
+        tip: "Squaring an equation can introduce extraneous roots—always check the domain!",
+        trapMap: {
+          "2": { category: "Extraneous Root", msg: "You forgot to reject $x = -2$ (since $\\sqrt{4} = +2 \\neq -2$)." }
+        }
+      },
+      {
+        id: 27, difficulty: "Medium", format: "SCQ", subtopic: "Common Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $x^2 + 2x + 3 = 0$ and $ax^2 + bx + c = 0$ ($a, b, c \\in \\mathbb{R}$) have a common root, then $a : b : c$ is:",
+        options: [
+          { key: "A", text: "$1 : 2 : 3$" },
+          { key: "B", text: "$3 : 2 : 1$" },
+          { key: "C", text: "$1 : 3 : 2$" },
+          { key: "D", text: "Cannot be determined" }
+        ],
+        correct: "A",
+        hint: "Check the discriminant of $x^2 + 2x + 3 = 0$.",
+        solution: "For $x^2 + 2x + 3 = 0$, $D = 4 - 12 = -8 < 0$, so its roots are non-real complex conjugates.<br/>Since $a,b,c \\in \\mathbb{R}$, both roots must be common $\\implies \\frac{a}{1} = \\frac{b}{2} = \\frac{c}{3}$.",
+        tip: "If a real quadratic with $D < 0$ shares ONE root with another real quadratic, it MUST share BOTH roots.",
+        trapMap: {
+          "D": { category: "Conceptual Gap", msg: "Because $D < 0$, complex roots occur in conjugate pairs, forcing both roots to be common!" },
+          "B": { category: "Formula Recall", msg: "Match corresponding coefficients: $a/1 = b/2 = c/3$." },
+          "C": { category: "Formula Recall", msg: "Match corresponding coefficients: $a/1 = b/2 = c/3$." }
+        }
+      },
+      {
+        id: 28, difficulty: "Medium", format: "MCQ", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Consider $f(x) = -x^2 + 4x - 5$. Which of the following statements are true? <em>(Select all that apply)</em>",
+        options: [
+          { key: "A", text: "$f(x) < 0$ for all $x \\in \\mathbb{R}$" },
+          { key: "B", text: "Maximum value of $f(x)$ is $-1$" },
+          { key: "C", text: "$f(x) = 0$ has no real roots" },
+          { key: "D", text: "The vertex is at $(-2, -1)$" }
+        ],
+        correct: ["A", "B", "C"],
+        hint: "Rewrite as $f(x) = -(x - 2)^2 - 1$.",
+        solution: "$f(x) = -(x - 2)^2 - 1 \\le -1 < 0$ for all $x \\in \\mathbb{R}$.<br/>Vertex is at $(+2, -1)$, so (D) is false while (A), (B), (C) are true.",
+        tip: "Completing the square gives sign, maximum/minimum, and vertex in one step.",
+        trapMap: {
+          "D": { category: "Sign Error", msg: "Vertex x-coordinate is $-b/(2a) = -4/(-2) = +2$, not $-2$." }
+        }
+      },
+      {
+        id: 29, difficulty: "Medium", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 6x + 4 = 0$, find the value of $\\dfrac{\\alpha}{\\beta} + \\dfrac{\\beta}{\\alpha}$.",
+        options: [{ key: "A", text: "$7$" }, { key: "B", text: "$9$" }, { key: "C", text: "$11$" }, { key: "D", text: "$8$" }],
+        correct: "A",
+        hint: "Write as $\\frac{\\alpha^2 + \\beta^2}{\\alpha\\beta}$.",
+        solution: "$\\alpha + \\beta = 6, \\alpha\\beta = 4$.<br/>$$\\frac{\\alpha^2 + \\beta^2}{\\alpha\\beta} = \\frac{36 - 8}{4} = \\frac{28}{4} = 7.$$",
+        tip: "Notice $\\frac{\\alpha^2+\\beta^2}{\\alpha\\beta} = \\frac{(\\alpha+\\beta)^2}{\\alpha\\beta} - 2$.",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "You computed $(\\alpha+\\beta)^2 / (\\alpha\\beta) = 36/4 = 9$ and forgot to subtract $2$." },
+          "C": { category: "Sign Error", msg: "You added $2$ instead of subtracting $2$ ($9 + 2 = 11$)." },
+          "D": { category: "Formula Recall", msg: "You subtracted $1$ instead of $2$." }
+        }
+      },
+      {
+        id: 30, difficulty: "Medium", format: "Numerical", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the number of integer values of $k$ for which $0$ lies strictly between the roots of $x^2 - 5x + (k^2 - 9) = 0$.",
+        correct: "5",
+        hint: "For $0$ to lie strictly between the roots of an upward parabola, we only need $f(0) < 0$.",
+        solution: "$f(0) = k^2 - 9 < 0 \\implies -3 < k < 3$.<br/>Integer values: $-2, -1, 0, 1, 2$ (total $= 5$).",
+        tip: "$a \\cdot f(k_0) < 0$ is both necessary and sufficient for $k_0$ to lie strictly between the roots.",
+        trapMap: {
+          "7": { category: "Boundary Condition Miss", msg: "You included $k = \\pm 3$, where $f(0) = 0$ (making $0$ a root itself, not strictly between)." },
+          "3": { category: "Conceptual Gap", msg: "Don't forget negative integers $-2, -1$ and $0$!" }
+        }
+      },
+
+      // ==================== HARD (12 Qs: IDs 31-42) ====================
+      {
+        id: 31, difficulty: "Hard", format: "MCQ", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If both roots of $x^2 - 2ax + a^2 + a - 6 = 0$ are real and strictly less than $4$, which of the following are true? <em>(Select all that apply)</em>",
+        options: [
+          { key: "A", text: "$a \\in (-\\infty, 2)$" },
+          { key: "B", text: "$a = 2$ satisfies the condition" },
+          { key: "C", text: "$a = 1$ is a valid value" },
+          { key: "D", text: "$a \\in (2, 4)$" }
+        ],
+        correct: ["A", "C"],
+        hint: "Apply $D \\ge 0$, Vertex $< 4$, and $f(4) > 0$.",
+        solution: "1. $D = 4(6 - a) \\ge 0 \\implies a \\le 6$.<br/>2. Vertex $a < 4$.<br/>3. $f(4) = a^2 - 7a + 10 = (a-2)(a-5) > 0 \\implies a < 2$ or $a > 5$.<br/>Intersection: $a < 2$. Hence (A) and (C) are true.",
+        tip: "Check boundary $a = 2$: roots are $0$ and $4$, violating 'strictly less than 4'.",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $a = 2$, $x = 4$ is a root, violating 'strictly less than 4'." },
+          "D": { category: "Sign Error", msg: "In $(a-2)(a-5) > 0$, the interval $(2, 4)$ makes the product negative." }
+        }
+      },
+      {
+        id: 32, difficulty: "Hard", format: "Numerical", subtopic: "Newton's Sums", source: "Original Practice", marks: "+4 / -1",
+        stem: "Let $\\alpha, \\beta$ be the roots of $x^2 - 8x - 3 = 0$. If $a_n = \\alpha^n - \\beta^n$ for $n \\ge 1$, find the value of $\\dfrac{a_{12} - 3a_{10}}{2a_{11}}$.",
+        correct: "4",
+        hint: "Use $x^2 - 3 = 8x$ directly for $\\alpha$ and $\\beta$.",
+        solution: "Multiplying $x^2 - 3 = 8x$ by $x^{10}$ for $\\alpha, \\beta$ and subtracting gives $a_{12} - 3a_{10} = 8a_{11}$.<br/>Thus $\\frac{8a_{11}}{2a_{11}} = 4$.",
+        tip: "Never compute $\\alpha, \\beta$ explicitly for high-power ratios—use Newton's recurrence!",
+        trapMap: {
+          "8": { category: "Formula Recall", msg: "You found $a_{12} - 3a_{10} = 8a_{11}$ but forgot the factor of $2$ in the denominator." }
+        }
+      },
+      {
+        id: 33, difficulty: "Hard", format: "Paragraph", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        passage: "<strong>Paragraph (Q33 &amp; Q34):</strong> Consider the quadratic function $f(x) = x^2 - 2(k + 1)x + (k^2 + 3k - 1)$, where $k \\in \\mathbb{R}$.",
+        stem: "Find the set of all values of $k$ such that the number $1$ lies <strong>strictly between</strong> the roots of $f(x) = 0$.",
+        options: [
+          { key: "A", text: "$k \\in (-2, 1)$" },
+          { key: "B", text: "$k \\in [-2, 1]$" },
+          { key: "C", text: "$k \\in (-\\infty, -2) \\cup (1, \\infty)$" },
+          { key: "D", text: "$k \\in (1, 2]$" }
+        ],
+        correct: "A",
+        hint: "Since $a = 1 > 0$, simply solve $f(1) < 0$.",
+        solution: "$f(1) = 1 - 2(k+1) + k^2 + 3k - 1 = k^2 + k - 2 = (k + 2)(k - 1) < 0 \\implies k \\in (-2, 1)$.",
+        tip: "Always factor $f(k_0)$ and use the wavy-curve method.",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $k = -2$ or $1$, $f(1) = 0$, so $1$ is a root itself." },
+          "C": { category: "Sign Error", msg: "You solved $f(1) > 0$ instead of $f(1) < 0$." },
+          "D": { category: "Conceptual Gap", msg: "$(1, 2]$ is where both roots are $> 1$." }
+        }
+      },
+      {
+        id: 34, difficulty: "Hard", format: "Paragraph", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        passage: "<strong>Paragraph (Q33 &amp; Q34):</strong> Consider the quadratic function $f(x) = x^2 - 2(k + 1)x + (k^2 + 3k - 1)$, where $k \\in \\mathbb{R}$.",
+        stem: "Find the set of all values of $k$ such that <strong>both roots</strong> are real and strictly greater than $1$.",
+        options: [
+          { key: "A", text: "$k \\in (1, 2]$" },
+          { key: "B", text: "$k \\in (1, 2)$" },
+          { key: "C", text: "$k \\in (0, 2]$" },
+          { key: "D", text: "$k \\in [1, 2]$" }
+        ],
+        correct: "A",
+        hint: "Intersect $D \\ge 0$, Vertex $> 1$, and $f(1) > 0$.",
+        solution: "1. $D/4 = (k+1)^2 - (k^2+3k-1) = 2 - k \\ge 0 \\implies k \\le 2$.<br/>2. Vertex $= k + 1 > 1 \\implies k > 0$.<br/>3. $f(1) = (k+2)(k-1) > 0 \\implies k < -2$ or $k > 1$.<br/>Intersection: $k \\in (1, 2]$.",
+        tip: "Notice $k = 2$ gives equal roots at $x = 3 > 1$, so $k = 2$ MUST be included!",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $k = 2$, $D = 0$ and both roots equal $3 > 1$, so $k = 2$ is valid." },
+          "C": { category: "Conceptual Gap", msg: "Forgot to intersect with $f(1) > 0$." },
+          "D": { category: "Boundary Condition Miss", msg: "At $k = 1$, $f(1) = 0$, so one root is $1$ (not strictly $> 1$)." }
+        }
+      },
+      {
+        id: 35, difficulty: "Hard", format: "Matrix Match", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "Match each quadratic equation in <strong>Column I</strong> with the exact nature of its roots in <strong>Column II</strong>.",
+        matrixLeft: [
+          { key: "P", text: "$x^2 - 2x + 5 = 0$" },
+          { key: "Q", text: "$x^2 - 8x + 16 = 0$" },
+          { key: "R", text: "$x^2 - 7x + 10 = 0$" },
+          { key: "S", text: "$x^2 - 6x + 7 = 0$" }
+        ],
+        matrixRight: [
+          { key: "1", text: "Real and equal roots" },
+          { key: "2", text: "Irrational conjugate roots" },
+          { key: "3", text: "Non-real complex conjugate roots" },
+          { key: "4", text: "Rational and distinct roots" }
+        ],
+        correct: { P: "3", Q: "1", R: "4", S: "2" },
+        hint: "Compute $D = b^2 - 4ac$ for each row.",
+        solution: "(P) $D = -16 < 0 \\to 3$. (Q) $D = 0 \\to 1$. (R) $D = 9$ (square) $\\to 4$. (S) $D = 8$ (non-square) $\\to 2$.",
+        tip: "Check whether $D > 0$ is a perfect square to distinguish rational vs irrational roots.",
+        trapMap: { "DEFAULT": { category: "Conceptual Gap", msg: "Re-evaluate $D = b^2 - 4ac$ for each equation in Column I." } }
+      },
+      {
+        id: 36, difficulty: "Hard", format: "SCQ", subtopic: "Common Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $x^2 + px + q = 0$ and $x^2 + qx + p = 0$ ($p \\neq q$) have a common root, then $p + q$ equals:",
+        options: [{ key: "A", text: "$-1$" }, { key: "B", text: "$1$" }, { key: "C", text: "$0$" }, { key: "D", text: "$-2$" }],
+        correct: "A",
+        hint: "Subtract the two equations and factor out $(p - q)$.",
+        solution: "Subtracting: $(p - q)x + (q - p) = 0 \\implies (p - q)(x - 1) = 0$. Since $p \\neq q$, common root is $x = 1$.<br/>Plugging $x = 1$ in: $1 + p + q = 0 \\implies p + q = -1$.",
+        tip: "Always use $p \\neq q$ to safely cancel $(p - q)$.",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "From $1 + p + q = 0$, $p + q = -1$, not $+1$." },
+          "C": { category: "Conceptual Gap", msg: "Forgot the $1^2 = 1$ term when substituting $x = 1$." },
+          "D": { category: "Formula Recall", msg: "Re-check substituting $x = 1$ into $x^2 + px + q = 0$." }
+        }
+      },
+      {
+        id: 37, difficulty: "Hard", format: "Numerical", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the number of real roots of $(x^2 - 5x + 6)^2 + (x^2 - 4x + 3)^2 = 0$.",
+        correct: "1",
+        hint: "A sum of squares of real numbers is zero iff each term is simultaneously zero.",
+        solution: "We need $x^2 - 5x + 6 = 0 \\implies x \\in \\{2, 3\\}$ AND $x^2 - 4x + 3 = 0 \\implies x \\in \\{1, 3\\}$.<br/>Common solution is $x = 3$ only. Total $= 1$.",
+        tip: "Sum of squares $= 0$ turns into finding the intersection of root sets!",
+        trapMap: {
+          "3": { category: "Conceptual Gap", msg: "You took the UNION $\\{1, 2, 3\\}$ instead of the INTERSECTION $\\{3\\}$." },
+          "0": { category: "Conceptual Gap", msg: "Check carefully: $x = 3$ makes both quadratics zero simultaneously." }
+        }
+      },
+      {
+        id: 38, difficulty: "Hard", format: "MCQ", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If both roots of $x^2 - 4x + k = 0$ lie strictly in the interval $(0, 4)$, which values of $k$ are valid? <em>(Select all that apply)</em>",
+        options: [{ key: "A", text: "$k = 1$" }, { key: "B", text: "$k = 0$" }, { key: "C", text: "$k = 4$" }, { key: "D", text: "$k = 5$" }],
+        correct: ["A", "C"],
+        hint: "Vertex is at $x = 2 \\in (0, 4)$. Check $D \\ge 0$, $f(0) > 0$, and $f(4) > 0$.",
+        solution: "$D = 16 - 4k \\ge 0 \\implies k \\le 4$. Also $f(0) = k > 0$ and $f(4) = k > 0$.<br/>Thus $k \\in (0, 4]$. Valid values: $k = 1$ and $k = 4$.",
+        tip: "At $k = 4$, both roots are $2$, which lies strictly inside $(0, 4)$!",
+        trapMap: {
+          "B": { category: "Boundary Condition Miss", msg: "At $k = 0$, roots are $0$ and $4$, which are NOT strictly inside $(0, 4)$." },
+          "D": { category: "Conceptual Gap", msg: "At $k = 5$, $D = -4 < 0$ (no real roots)." }
+        }
+      },
+      {
+        id: 39, difficulty: "Hard", format: "SCQ", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 2x + 4 = 0$, find $\\alpha^3 + \\beta^3$.",
+        options: [{ key: "A", text: "$-16$" }, { key: "B", text: "$16$" }, { key: "C", text: "$-8$" }, { key: "D", text: "$32$" }],
+        correct: "A",
+        hint: "Use $\\alpha^3 + \\beta^3 = (\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta)$.",
+        solution: "$\\alpha + \\beta = 2, \\alpha\\beta = 4$.<br/>$\\alpha^3 + \\beta^3 = 2^3 - 3(4)(2) = 8 - 24 = -16$.",
+        tip: "Bonus: multiplying $x^2 - 2x + 4 = 0$ by $(x+2)$ gives $x^3 + 8 = 0 \\implies \\alpha^3 = \\beta^3 = -8$, so $\\alpha^3 + \\beta^3 = -16$!",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "$8 - 24 = -16$, not $+16$." },
+          "C": { category: "Formula Recall", msg: "$-8$ is $\\alpha^3$ alone; $\\alpha^3 + \\beta^3 = -16$." },
+          "D": { category: "Sign Error", msg: "You added $24$ instead of subtracting it." }
+        }
+      },
+      {
+        id: 40, difficulty: "Hard", format: "Numerical", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the largest integer $x$ satisfying the inequality $x^2 - 7x + 10 < 0$.",
+        correct: "4",
+        hint: "Factor into $(x - 2)(x - 5) < 0$.",
+        solution: "$(x - 2)(x - 5) < 0 \\implies x \\in (2, 5)$. Integers are $3, 4$; largest is $4$.",
+        tip: "Pay attention to strict ($<$) vs non-strict ($\\le$) endpoints.",
+        trapMap: {
+          "5": { category: "Boundary Condition Miss", msg: "At $x = 5$, the expression equals $0$, not strictly $< 0$." }
+        }
+      },
+      {
+        id: 41, difficulty: "Hard", format: "SCQ", subtopic: "Nature of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $a, b, c$ are odd integers, then the equation $ax^2 + bx + c = 0$ can <strong>never</strong> have:",
+        options: [
+          { key: "A", text: "Rational roots" },
+          { key: "B", text: "Irrational roots" },
+          { key: "C", text: "Real roots" },
+          { key: "D", text: "Complex roots" }
+        ],
+        correct: "A",
+        hint: "Check $D = b^2 - 4ac \\pmod 8$ for odd integers $a, b, c$.",
+        solution: "For any odd integer $b$, $b^2 \\equiv 1 \\pmod 8$. Since $a, c$ are odd, $4ac \\equiv 4 \\pmod 8$.<br/>Thus $D = b^2 - 4ac \\equiv 1 - 4 \\equiv 5 \\pmod 8$.<br/>No odd perfect square is $\\equiv 5 \\pmod 8$ (odd squares are always $\\equiv 1 \\pmod 8$). Hence $D$ is never a perfect square, so roots are never rational!",
+        tip: "Classic JEE/Olympiad parity trick: odd squares are always $1 \\pmod 8$.",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "e.g., $x^2 + 3x + 1 = 0$ has irrational roots." },
+          "C": { category: "Conceptual Gap", msg: "e.g., $x^2 + 3x + 1 = 0$ has $D = 5 > 0$ (real roots)." },
+          "D": { category: "Conceptual Gap", msg: "e.g., $x^2 + x + 1 = 0$ has complex roots." }
+        }
+      },
+      {
+        id: 42, difficulty: "Hard", format: "Matrix Match", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 5x + 6 = 0$, match <strong>Column I</strong> with its value in <strong>Column II</strong>.",
+        matrixLeft: [
+          { key: "P", text: "$\\alpha^2 + \\beta^2$" },
+          { key: "Q", text: "$\\frac{1}{\\alpha} + \\frac{1}{\\beta}$" },
+          { key: "R", text: "$|\\alpha - \\beta|$" },
+          { key: "S", text: "$(\\alpha + 1)(\\beta + 1)$" }
+        ],
+        matrixRight: [
+          { key: "1", text: "$1$" },
+          { key: "2", text: "$13$" },
+          { key: "3", text: "$12$" },
+          { key: "4", text: "$\\frac{5}{6}$" }
+        ],
+        correct: { P: "2", Q: "4", R: "1", S: "3" },
+        hint: "Here the roots are simply $2$ and $3$!",
+        solution: "(P) $4 + 9 = 13 \\to 2$. (Q) $1/2 + 1/3 = 5/6 \\to 4$. (R) $|3-2| = 1 \\to 1$. (S) $3 \\times 4 = 12 \\to 3$.",
+        tip: "When a quadratic factors easily, plugging in the roots directly is fastest and safest.",
+        trapMap: { "DEFAULT": { category: "Formula Recall", msg: "Use roots $\\alpha = 2, \\beta = 3$ to verify each expression." } }
+      },
+
+      // ==================== ADVANCED (8 Qs: IDs 43-50) ====================
+      {
+        id: 43, difficulty: "Advanced", format: "Numerical", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "Let $p, q$ be positive integers such that the roots of $x^2 - px + q = 0$ are two distinct prime numbers, and $p + q = 35$. Find the value of $q$.",
+        correct: "22",
+        hint: "Write $r_1 + r_2 + r_1 r_2 = 35$ and add $1$ to both sides.",
+        solution: "$(r_1 + 1)(r_2 + 1) = 36$. For distinct primes $\\ge 2$, factors $\\ge 3$ are $(3, 12) \\implies (2, 11)$ (both prime!).<br/>Note $(4, 9) \\implies (3, 8)$ fails since $8$ is not prime. Thus $q = 2 \\times 11 = 22$.",
+        tip: "Simon's Favorite Factoring Trick: $ab + a + b + 1 = (a+1)(b+1)$.",
+        trapMap: {
+          "13": { category: "Incomplete Expansion", msg: "$13$ is $p = r_1 + r_2$; the question asks for $q = r_1 r_2 = 22$." },
+          "25": { category: "Conceptual Gap", msg: "Roots must be DISTINCT primes, so $(5, 5)$ is invalid." }
+        }
+      },
+      {
+        id: 44, difficulty: "Advanced", format: "MCQ", subtopic: "Newton's Sums", source: "Original Practice", marks: "+4 / -1",
+        stem: "Let $\\alpha, \\beta$ be the roots of $x^2 - x - 1 = 0$. If $S_n = \\alpha^n + \\beta^n$ for $n \\ge 0$, which statements are true? <em>(Select all that apply)</em>",
+        options: [
+          { key: "A", text: "$S_4 = 7$" },
+          { key: "B", text: "$S_5 = 11$" },
+          { key: "C", text: "$S_n = S_{n-1} - S_{n-2}$" },
+          { key: "D", text: "$S_3 = 5$" }
+        ],
+        correct: ["A", "B"],
+        hint: "Start with $S_0 = 2, S_1 = 1$ and $S_n = S_{n-1} + S_{n-2}$.",
+        solution: "$S_0 = 2, S_1 = 1 \\implies S_2 = 3 \\implies S_3 = 4 \\implies S_4 = 7 \\implies S_5 = 11$. Hence (A) and (B) are true.",
+        tip: "Never forget $S_0 = \\alpha^0 + \\beta^0 = 2$ (not $1$)!",
+        trapMap: {
+          "C": { category: "Sign Error", msg: "From $x^2 = x + 1$, the recurrence has a PLUS sign: $S_n = S_{n-1} + S_{n-2}$." },
+          "D": { category: "Formula Recall", msg: "$S_3 = S_2 + S_1 = 3 + 1 = 4$, not $5$." }
+        }
+      },
+      {
+        id: 45, difficulty: "Advanced", format: "Numerical", subtopic: "Location of Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the number of integral values of $a$ for which both roots of $x^2 - 2ax + a^2 - 1 = 0$ lie strictly in the interval $(-2, 4)$.",
+        correct: "3",
+        hint: "The roots are simply $a - 1$ and $a + 1$!",
+        solution: "We need $a - 1 > -2 \\implies a > -1$, and $a + 1 < 4 \\implies a < 3$.<br/>Integer values of $a$: $0, 1, 2$ (total $= 3$).",
+        tip: "Factoring $(x - a)^2 - 1 = 0$ saves you from 4 separate Location of Roots inequalities.",
+        trapMap: {
+          "5": { category: "Boundary Condition Miss", msg: "At $a = -1$ or $a = 3$, one root hits the boundary $-2$ or $4$." }
+        }
+      },
+      {
+        id: 46, difficulty: "Advanced", format: "Paragraph", subtopic: "Newton's Sums", source: "Original Practice", marks: "+4 / -1",
+        passage: "<strong>Paragraph (Q46 &amp; Q47):</strong> Let $\\alpha, \\beta$ be the roots of $x^2 - 4x + 1 = 0$, and define $P_n = \\alpha^n + \\beta^n$ for all integers $n \\ge 0$.",
+        stem: "What is the value of $P_3$?",
+        options: [{ key: "A", text: "$52$" }, { key: "B", text: "$60$" }, { key: "C", text: "$56$" }, { key: "D", text: "$48$" }],
+        correct: "A",
+        hint: "Use $P_n = 4P_{n-1} - P_{n-2}$ with $P_0 = 2, P_1 = 4$.",
+        solution: "$P_2 = 4(4) - 2 = 14$.<br/>$P_3 = 4(14) - 4 = 56 - 4 = 52$.",
+        tip: "Double-check $P_0 = 2$ before iterating the recurrence.",
+        trapMap: {
+          "B": { category: "Sign Error", msg: "Added $P_1$ instead of subtracting ($56 + 4 = 60$)." },
+          "C": { category: "Formula Recall", msg: "Forgot to subtract $P_1 = 4$." },
+          "D": { category: "Formula Recall", msg: "Check $P_2 = 14$ and $4(14) - 4 = 52$." }
+        }
+      },
+      {
+        id: 47, difficulty: "Advanced", format: "Numerical", subtopic: "Newton's Sums", source: "Original Practice", marks: "+4 / -1",
+        passage: "<strong>Paragraph (Q46 &amp; Q47):</strong> Let $\\alpha, \\beta$ be the roots of $x^2 - 4x + 1 = 0$, and define $P_n = \\alpha^n + \\beta^n$ for all integers $n \\ge 0$.",
+        stem: "Find the value of $\\dfrac{P_{10} + P_8}{2P_9}$.",
+        correct: "2",
+        hint: "Rewrite $x^2 + 1 = 4x$ and form the recurrence for $P_n$.",
+        solution: "Since $x^2 + 1 = 4x$, we have $P_{10} + P_8 = 4P_9$.<br/>Therefore, $\\frac{P_{10} + P_8}{2P_9} = \\frac{4P_9}{2P_9} = 2$.",
+        tip: "Look for the recurrence structure directly from $x^2 + 1 = 4x$.",
+        trapMap: {
+          "4": { category: "Formula Recall", msg: "Forgot to divide by the $2$ in the denominator $2P_9$." }
+        }
+      },
+      {
+        id: 48, difficulty: "Advanced", format: "SCQ", subtopic: "Graph & Inequalities", source: "Original Practice", marks: "+4 / -1",
+        stem: "Find the number of real solutions of $x^2 + 2x + 2 + |x + 1| = 0$.",
+        options: [{ key: "A", text: "$0$" }, { key: "B", text: "$1$" }, { key: "C", text: "$2$" }, { key: "D", text: "$4$" }],
+        correct: "A",
+        hint: "Complete the square on $x^2 + 2x + 2$.",
+        solution: "$(x + 1)^2 + |x + 1| + 1 = 0$. Since $(x+1)^2 \\ge 0$ and $|x+1| \\ge 0$, the LHS is always $\\ge 1 > 0$. Hence $0$ real solutions.",
+        tip: "Completing the square exposes hidden positivity immediately.",
+        trapMap: {
+          "B": { category: "Conceptual Gap", msg: "Even at $x = -1$, the LHS equals $1 \\neq 0$." },
+          "C": { category: "Conceptual Gap", msg: "The LHS is strictly positive for all real $x$." },
+          "D": { category: "Conceptual Gap", msg: "No real value of $x$ can make a sum of non-negative terms plus $1$ equal $0$." }
+        }
+      },
+      {
+        id: 49, difficulty: "Advanced", format: "MCQ", subtopic: "Common Roots", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $x^2 + ax + b = 0$ and $x^2 + bx + a = 0$ ($a \\neq b$) have a common root, which statements are true? <em>(Select all that apply)</em>",
+        options: [
+          { key: "A", text: "The common root is $1$" },
+          { key: "B", text: "$a + b = -1$" },
+          { key: "C", text: "The other roots of the two equations are $b$ and $a$" },
+          { key: "D", text: "$a + b = 1$" }
+        ],
+        correct: ["A", "B", "C"],
+        hint: "Subtract the equations to find the common root, then use Vieta's product of roots.",
+        solution: "Subtracting: $(a-b)(x-1) = 0 \\implies x = 1$ (A). Plugging in gives $a+b = -1$ (B).<br/>By Vieta's product, $1 \\cdot r_1 = b$ and $1 \\cdot r_2 = a$ (C).",
+        tip: "Once you find one root is $1$, the other root is immediately equal to the constant term $c/a$!",
+        trapMap: {
+          "D": { category: "Sign Error", msg: "From $1 + a + b = 0$, $a + b = -1$, not $+1$." }
+        }
+      },
+      {
+        id: 50, difficulty: "Advanced", format: "Numerical", subtopic: "Vieta's Formulas", source: "Original Practice", marks: "+4 / -1",
+        stem: "If $\\alpha$ is a root of $x^2 - 3x + 1 = 0$, find the value of $\\alpha^2 + \\dfrac{1}{\\alpha^2}$.",
+        correct: "7",
+        hint: "Divide the equation by $\\alpha$ (since $\\alpha \\neq 0$) to find $\\alpha + \\frac{1}{\\alpha}$.",
+        solution: "Dividing by $\\alpha$: $\\alpha + \\frac{1}{\\alpha} = 3$.<br/>Squaring: $\\alpha^2 + \\frac{1}{\\alpha^2} + 2 = 9 \\implies \\alpha^2 + \\frac{1}{\\alpha^2} = 7$.",
+        tip: "For reciprocal expressions, always divide the quadratic by $x$ first.",
+        trapMap: {
+          "9": { category: "Conceptual Gap", msg: "Forgot to subtract $2$ from $(\\alpha + 1/\\alpha)^2 = 9$." },
+          "11": { category: "Sign Error", msg: "Added $2$ instead of subtracting $2$." }
+        }
+      }
+    ];
+
+    /* =====================================================================
+       3. SEPARATE PYQ & EXAM VAULT BANK (14 QUESTIONS)
+       Completely independent from PRACTICE_QUESTIONS
+       ===================================================================== */
+    const PYQ_QUESTIONS = [
+      {
+        id: "PYQ-1", difficulty: "Medium", format: "SCQ", subtopic: "Graph & Inequalities",
+        source: "JEE Main 2022", examGroup: "JEE Main", year: "2022", marks: "+4 / -1",
+        stem: "The number of distinct real solutions of the equation $x^2 - 5|x| + 6 = 0$ is:",
+        options: [{ key: "A", text: "$0$" }, { key: "B", text: "$2$" }, { key: "C", text: "$3$" }, { key: "D", text: "$4$" }],
+        correct: "D",
+        hint: "Let $t = |x| \\ge 0$ and solve $t^2 - 5t + 6 = 0$.",
+        solution: "$(t - 2)(t - 3) = 0 \\implies |x| = 2, 3 \\implies x = \\pm 2, \\pm 3$. Total $= 4$.",
+        tip: "Each positive value of $|x|$ produces two real solutions.",
+        trapMap: { "B": { category: "Incomplete Expansion", msg: "Forgot to expand $|x| = t$ into $x = \\pm t$." } }
+      },
+      {
+        id: "PYQ-2", difficulty: "Medium", format: "SCQ", subtopic: "Common Roots",
+        source: "JEE Main 2023", examGroup: "JEE Main", year: "2023", marks: "+4 / -1",
+        stem: "If $x^2 + ax + 12 = 0$, $x^2 + bx + 15 = 0$, and $x^2 + (a+b)x + 36 = 0$ have a common positive root, then $a + b$ is:",
+        options: [{ key: "A", text: "$-15$" }, { key: "B", text: "$15$" }, { key: "C", text: "$-9$" }, { key: "D", text: "$-12$" }],
+        correct: "A",
+        hint: "Add the first two equations and subtract the third.",
+        solution: "$2\\alpha^2 + (a+b)\\alpha + 27 - (\\alpha^2 + (a+b)\\alpha + 36) = 0 \\implies \\alpha^2 = 9 \\implies \\alpha = 3$.<br/>Plugging into the 3rd: $9 + 3(a+b) + 36 = 0 \\implies a + b = -15$.",
+        tip: "Look for linear combinations that eliminate unknown coefficients.",
+        trapMap: { "B": { category: "Sign Error", msg: "From $3(a+b) + 45 = 0$, $a+b = -15$, not $+15$." } }
+      },
+      {
+        id: "PYQ-3", difficulty: "Hard", format: "Numerical", subtopic: "Newton's Sums",
+        source: "IIT-JEE 2011", examGroup: "IIT-JEE", year: "Older", marks: "+4 / -1",
+        stem: "Let $\\alpha, \\beta$ be the roots of $x^2 - 6x - 2 = 0$ with $\\alpha > \\beta$. If $a_n = \\alpha^n - \\beta^n$, find $\\dfrac{a_{10} - 2a_8}{2a_9}$.",
+        correct: "3",
+        hint: "Use $x^2 - 2 = 6x$ directly.",
+        solution: "$a_{10} - 2a_8 = 6a_9 \\implies \\frac{a_{10} - 2a_8}{2a_9} = \\frac{6a_9}{2a_9} = 3$.",
+        tip: "Use Newton's recurrence instead of computing roots.",
+        trapMap: { "6": { category: "Formula Recall", msg: "Forgot the factor of $2$ in the denominator $2a_9$." } }
+      },
+      {
+        id: "PYQ-4", difficulty: "Hard", format: "MCQ", subtopic: "Location of Roots",
+        source: "JEE Adv 2019 Pattern", examGroup: "JEE Advanced", year: "2019", marks: "+4 / -1",
+        stem: "If both roots of $x^2 - 2ax + a^2 + a - 3 = 0$ are real and strictly less than $3$, which statements are true? <em>(Select all that apply)</em>",
+        options: [
+          { key: "A", text: "$a \\in (-\\infty, 2)$" },
+          { key: "B", text: "$a = 2$ satisfies the condition" },
+          { key: "C", text: "$a \\in (2, 3)$" },
+          { key: "D", text: "$a = 0$ is valid" }
+        ],
+        correct: ["A", "D"],
+        hint: "Check $D \\ge 0$, Vertex $< 3$, and $f(3) > 0$.",
+        solution: "$a \\le 3$, $a < 3$, and $(a-2)(a-3) > 0 \\implies a < 2$. Hence (A) and (D).",
+        tip: "Strict inequality requires $f(3) > 0$, excluding $a = 2$.",
+        trapMap: { "B": { category: "Boundary Condition Miss", msg: "At $a = 2$, $x = 3$ is a root, violating 'strictly less than 3'." } }
+      },
+      {
+        id: "PYQ-5", difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots",
+        source: "AIEEE 2008", examGroup: "AIEEE", year: "Older", marks: "+4 / -1",
+        stem: "If one root of $x^2 + px + q = 0$ ($p, q \\in \\mathbb{R}$) is $2 + i\\sqrt{3}$, then $p + q$ equals:",
+        options: [{ key: "A", text: "$3$" }, { key: "B", text: "$11$" }, { key: "C", text: "$-3$" }, { key: "D", text: "$1$" }],
+        correct: "A",
+        hint: "Other root is $2 - i\\sqrt{3}$.",
+        solution: "$p = -4, q = 4 + 3 = 7 \\implies p + q = 3$.",
+        tip: "Watch the sign of $p = -(\\alpha + \\beta)$.",
+        trapMap: { "B": { category: "Sign Error", msg: "Took $p = +4$ instead of $-4$." } }
+      },
+      {
+        id: "PYQ-6", difficulty: "Medium", format: "Numerical", subtopic: "Graph & Inequalities",
+        source: "JEE Main 2020", examGroup: "JEE Main", year: "2020", marks: "+4 / -1",
+        stem: "Find the total number of real roots of $(x - 1)^2 + (x - 2)^2 + (x - 3)^2 = 0$.",
+        correct: "0",
+        hint: "Sum of three non-negative squares.",
+        solution: "Cannot be simultaneously $0$ for any real $x$, so $0$ real roots.",
+        tip: "Check for non-negative sums before expanding.",
+        trapMap: { "3": { category: "Conceptual Gap", msg: "Treated sum of squares like a product." } }
+      },
+      {
+        id: "PYQ-7", difficulty: "Easy", format: "SCQ", subtopic: "Nature of Roots",
+        source: "Board Exam 2022", examGroup: "Boards", year: "2022", marks: "+4 / -1",
+        stem: "Find $k$ such that the quadratic equation $kx^2 - 6x + 9 = 0$ has real and equal roots.",
+        options: [{ key: "A", text: "$k = 1$" }, { key: "B", text: "$k = 0, 1$" }, { key: "C", text: "$k = -1$" }, { key: "D", text: "$k = 4$" }],
+        correct: "A",
+        hint: "$D = 0$ and $k \\neq 0$.",
+        solution: "$36 - 36k = 0 \\implies k = 1$ ($k = 0$ is degenerate linear).",
+        tip: "Always exclude $a = 0$ for quadratic equations.",
+        trapMap: { "B": { category: "Degenerate Case (a=0)", msg: "$k = 0$ makes it linear, not quadratic." } }
+      },
+      {
+        id: "PYQ-8", difficulty: "Easy", format: "Numerical", subtopic: "Vieta's Formulas",
+        source: "JEE Main 2021", examGroup: "JEE Main", year: "2021", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 7x + 10 = 0$, find $|\\alpha - \\beta|$.",
+        correct: "3",
+        hint: "$|\\alpha - \\beta| = \\sqrt{D}/|a|$.",
+        solution: "Roots are $5, 2 \\implies |5 - 2| = 3$.",
+        tip: "Use $\\sqrt{D}/|a|$ for quick difference of roots.",
+        trapMap: { "9": { category: "Formula Recall", msg: "Forgot to take the square root of $D = 9$." } }
+      },
+      {
+        id: "PYQ-9", difficulty: "Advanced", format: "Numerical", subtopic: "Vieta's Formulas",
+        source: "IOQM 2021 Pattern", examGroup: "IOQM / RMO", year: "2021", marks: "+4 / -1",
+        stem: "Let $p, q$ be positive integers such that the roots of $x^2 - px + q = 0$ are two distinct primes and $p + q = 17$. Find $q$.",
+        correct: "10",
+        hint: "Use $(r_1 + 1)(r_2 + 1) = 18$.",
+        solution: "$(r_1+1)(r_2+1) = 18 = 3 \\times 6 \\implies r_1 = 2, r_2 = 5$ (both prime). Thus $q = 2 \\times 5 = 10$.",
+        tip: "Add $1$ to both sides to factor $r_1 + r_2 + r_1r_2$.",
+        trapMap: { "7": { category: "Incomplete Expansion", msg: "$7$ is $p = r_1 + r_2$; the question asks for $q = 10$." } }
+      },
+      {
+        id: "PYQ-10", difficulty: "Hard", format: "Matrix Match", subtopic: "Nature of Roots",
+        source: "JEE Adv 2018 Pattern", examGroup: "JEE Advanced", year: "2018", marks: "+4 / -1",
+        stem: "Match each quadratic in <strong>Column I</strong> with its nature of roots in <strong>Column II</strong>.",
+        matrixLeft: [
+          { key: "P", text: "$x^2 - 4x + 5 = 0$" },
+          { key: "Q", text: "$x^2 - 6x + 9 = 0$" },
+          { key: "R", text: "$x^2 - 5x + 6 = 0$" },
+          { key: "S", text: "$x^2 - 4x + 2 = 0$" }
+        ],
+        matrixRight: [
+          { key: "1", text: "Real and equal roots" },
+          { key: "2", text: "Irrational conjugate roots" },
+          { key: "3", text: "Non-real complex conjugate roots" },
+          { key: "4", text: "Rational and distinct roots" }
+        ],
+        correct: { P: "3", Q: "1", R: "4", S: "2" },
+        hint: "Evaluate $D$ for each row.",
+        solution: "(P) $D = -4 \\to 3$; (Q) $D = 0 \\to 1$; (R) $D = 1 \\to 4$; (S) $D = 8 \\to 2$.",
+        tip: "Perfect square $D > 0$ gives rational roots.",
+        trapMap: { "DEFAULT": { category: "Conceptual Gap", msg: "Re-check $D = b^2 - 4ac$ for each equation." } }
+      },
+      {
+        id: "PYQ-11", difficulty: "Hard", format: "SCQ", subtopic: "Location of Roots",
+        source: "Coaching-Grade (FIITJEE/Allen)", examGroup: "Coaching-Grade", year: "2024", marks: "+4 / -1",
+        stem: "Find all $k \\in \\mathbb{R}$ such that $x^2 + 2(k - 1)x + (k + 5) = 0$ has <strong>at least one positive root</strong>.",
+        options: [
+          { key: "A", text: "$k \\in (-\\infty, -1]$" },
+          { key: "B", text: "$k \\in (-\\infty, -1)$" },
+          { key: "C", text: "$k \\in [4, \\infty)$" },
+          { key: "D", text: "$k \\in (-5, -1]$" }
+        ],
+        correct: "A",
+        hint: "Find $D \\ge 0$ and subtract the case where both roots are $\\le 0$.",
+        solution: "$D \\ge 0 \\implies k \\in (-\\infty, -1] \\cup [4, \\infty)$. Both roots $\\le 0$ for $k \\ge 4$. Remaining: $k \\in (-\\infty, -1]$.",
+        tip: "Complement method is cleanest for 'at least one root' problems.",
+        trapMap: { "B": { category: "Boundary Condition Miss", msg: "At $k = -1$, root is $x = 2 > 0$, so $-1$ is included." } }
+      },
+      {
+        id: "PYQ-12", difficulty: "Hard", format: "SCQ", subtopic: "Location of Roots",
+        source: "Coaching-Grade (Resonance/Aakash)", examGroup: "Coaching-Grade", year: "2024", marks: "+4 / -1",
+        stem: "Find all $k \\in \\mathbb{R}$ such that $1$ lies <strong>strictly between</strong> the roots of $x^2 + 2(k - 1)x + (k + 5) = 0$.",
+        options: [
+          { key: "A", text: "$k < -\\frac{4}{3}$" },
+          { key: "B", text: "$k \\le -\\frac{4}{3}$" },
+          { key: "C", text: "$k > -\\frac{4}{3}$" },
+          { key: "D", text: "$k \\in (-5, -\\frac{4}{3})$" }
+        ],
+        correct: "A",
+        hint: "Solve $f(1) < 0$.",
+        solution: "$f(1) = 1 + 2k - 2 + k + 5 = 3k + 4 < 0 \\implies k < -\\frac{4}{3}$.",
+        tip: "Only $a \\cdot f(1) < 0$ is needed.",
+        trapMap: { "B": { category: "Boundary Condition Miss", msg: "At $k = -4/3$, $1$ is a root itself." } }
+      },
+      {
+        id: "PYQ-13", difficulty: "Medium", format: "Numerical", subtopic: "Vieta's Formulas",
+        source: "JEE Main 2024", examGroup: "JEE Main", year: "2024", marks: "+4 / -1",
+        stem: "If $\\alpha, \\beta$ are the roots of $x^2 - 6x + 2 = 0$, find the value of $\\alpha^2 + \\beta^2$.",
+        correct: "32",
+        hint: "Use $(\\alpha + \\beta)^2 - 2\\alpha\\beta$.",
+        solution: "$\\alpha^2 + \\beta^2 = 6^2 - 2(2) = 36 - 4 = 32$.",
+        tip: "Direct Vieta application.",
+        trapMap: { "34": { category: "Formula Recall", msg: "Forgot the factor of $2$ in $-2\\alpha\\beta$." } }
+      },
+      {
+        id: "PYQ-14", difficulty: "Advanced", format: "SCQ", subtopic: "Graph & Inequalities",
+        source: "IIT-JEE 2009", examGroup: "IIT-JEE", year: "Older", marks: "+4 / -1",
+        stem: "The number of distinct real solutions of $x^2 - 3|x| + 2 = 0$ is:",
+        options: [{ key: "A", text: "$4$" }, { key: "B", text: "$2$" }, { key: "C", text: "$1$" }, { key: "D", text: "$0$" }],
+        correct: "A",
+        hint: "Let $t = |x| \\ge 0$.",
+        solution: "$(t - 1)(t - 2) = 0 \\implies |x| = 1, 2 \\implies x = \\pm 1, \\pm 2$. Total $= 4$.",
+        tip: "Expand every positive $|x|$ into $\\pm t$.",
+        trapMap: { "B": { category: "Incomplete Expansion", msg: "Forgot negative roots $-1$ and $-2$." } }
+      }
+    ];
+
+    /* =====================================================================
+       4. STATE & LOCALSTORAGE PERSISTENCE (SEPARATED PRACTICE & PYQ)
+       ===================================================================== */
+    const STORAGE_KEY = "apexjee_quadratics_v2";
+    let state = {
+      activeTab: "theory",
+      currentQId: 1,
+      filteredIds: PRACTICE_QUESTIONS.map(q => q.id),
+      practiceAttempts: {},
+      pyqAttempts: {},
+      markedForReview: {},
+      drafts: {},
+      pyqDrafts: {},
+      activePYQId: null,
+      insightsScope: "practice"
+    };
+
+    let timerInterval = null;
+    let currentQSeconds = 0;
+    let sessionSeconds = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.practiceAttempts = parsed.practiceAttempts || {};
+          state.pyqAttempts = parsed.pyqAttempts || {};
+          state.markedForReview = parsed.markedForReview || {};
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practiceAttempts: state.practiceAttempts,
+          pyqAttempts: state.pyqAttempts,
+          markedForReview: state.markedForReview
+        }));
+      } catch (e) {
+        console.warn("Could not write localStorage:", e);
+      }
+    }
+
+    /* =====================================================================
+       4. KATEX HELPER & TOAST
+       ===================================================================== */
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    /* =====================================================================
+       5. TAB NAVIGATION & SYLLABUS MODAL
+       ===================================================================== */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle("border-indigo-600", isActive);
+        btn.classList.toggle("text-indigo-600", isActive);
+        btn.classList.toggle("border-transparent", !isActive);
+        btn.classList.toggle("text-slate-500", !isActive);
+      });
+
+      if (tabName === "theory") {
+        stopTimer();
+        setTimeout(drawParabola, 50);
+      } else if (tabName === "practice") {
+        renderPracticeArena();
+        startTimer();
+      } else if (tabName === "pyq") {
+        stopTimer();
+        renderPYQVault();
+      } else if (tabName === "insights") {
+        stopTimer();
+        renderInsights();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSyllabusModal() {
+      const container = document.getElementById("syllabus-content");
+      container.innerHTML = SYLLABUS.map(mod => `
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm">${mod.module}</h3>
+          <ul class="space-y-1.5">
+            ${mod.chapters.map(ch => {
+              const isActive = ch === "Quadratic Equations";
+              return `
+                <li class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg ${isActive ? 'bg-indigo-600 text-white font-semibold' : 'bg-white text-slate-600 border border-slate-100'}">
+                  <span>${ch}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-indigo-500 text-white' : 'bg-slate-100 text-slate-400'}">
+                    ${isActive ? 'Active' : 'Coming Soon'}
+                  </span>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+      `).join("");
+      const modal = document.getElementById("syllabus-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSyllabusModal() {
+      const modal = document.getElementById("syllabus-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* =====================================================================
+       6. INTERACTIVE PARABOLA & LOCATION OF ROOTS LAB (CANVAS)
+       ===================================================================== */
+    function resetParabolaLab() {
+      document.getElementById("slider-a").value = 1;
+      document.getElementById("slider-b").value = -4;
+      document.getElementById("slider-c").value = 3;
+      document.getElementById("slider-k").value = 2;
+      drawParabola();
+    }
+
+    function drawParabola() {
+      const canvas = document.getElementById("parabolaCanvas");
+      const wrap = document.getElementById("parabola-canvas-wrap");
+      if (!canvas || !wrap) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const a = parseFloat(document.getElementById("slider-a").value);
+      const b = parseFloat(document.getElementById("slider-b").value);
+      const c = parseFloat(document.getElementById("slider-c").value);
+      const k = parseFloat(document.getElementById("slider-k").value);
+
+      document.getElementById("val-a").textContent = a;
+      document.getElementById("val-b").textContent = b;
+      document.getElementById("val-c").textContent = c;
+      document.getElementById("val-k").textContent = k;
+
+      const signB = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+      const signC = c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
+      document.getElementById("lab-equation-display").textContent = `f(x) = ${a}x² ${signB}x ${signC}`;
+
+      // Coordinate system: x in [-8, 8], y in [-10, 10]
+      const xMin = -8, xMax = 8, yMin = -10, yMax = 10;
+      const toX = x => ((x - xMin) / (xMax - xMin)) * w;
+      const toY = y => h - ((y - yMin) / (yMax - yMin)) * h;
+
+      // Clear background
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      for (let gx = Math.ceil(xMin); gx <= xMax; gx++) {
+        ctx.beginPath();
+        ctx.moveTo(toX(gx), 0);
+        ctx.lineTo(toX(gx), h);
+        ctx.stroke();
+      }
+      for (let gy = Math.ceil(yMin); gy <= yMax; gy += 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, toY(gy));
+        ctx.lineTo(w, toY(gy));
+        ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, toY(0));
+      ctx.lineTo(w, toY(0));
+      ctx.moveTo(toX(0), 0);
+      ctx.lineTo(toX(0), h);
+      ctx.stroke();
+
+      // Vertical reference line x = k
+      ctx.save();
+      ctx.strokeStyle = "#e11d48";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(toX(k), 0);
+      ctx.lineTo(toX(k), h);
+      ctx.stroke();
+      ctx.restore();
+
+      // Label x = k
+      ctx.fillStyle = "#e11d48";
+      ctx.font = "600 11px Inter, sans-serif";
+      ctx.fillText(`x = ${k}`, toX(k) + 4, 16);
+
+      // Plot curve y = ax^2 + bx + c
+      ctx.strokeStyle = "#4f46e5";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      let started = false;
+      for (let px = 0; px <= w; px += 2) {
+        const x = xMin + (px / w) * (xMax - xMin);
+        const y = a * x * x + b * x + c;
+        const py = toY(y);
+        if (py >= -50 && py <= h + 50) {
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+        } else {
+          started = false;
+        }
+      }
+      ctx.stroke();
+
+      // Point (k, f(k))
+      const fk = a * k * k + b * k + c;
+      if (fk >= yMin && fk <= yMax) {
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.arc(toX(k), toY(fk), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Analyze & Render Badges + Metrics
+      const badges = [];
+      const metricsEl = document.getElementById("lab-metrics");
+
+      if (a === 0) {
+        badges.push({ text: "Degenerate Linear Case (a = 0)", color: "bg-amber-100 text-amber-800 border-amber-200" });
+        metricsEl.innerHTML = `
+          <div>D: N/A (Linear)</div>
+          <div>f(k): ${fk.toFixed(2)}</div>
+          <div class="col-span-2 text-amber-700">Warning: Leading coeff a = 0!</div>
+        `;
+      } else {
+        const D = b * b - 4 * a * c;
+        const vx = -b / (2 * a);
+        const vy = -D / (4 * a);
+
+        // Plot Vertex
+        if (vx >= xMin && vx <= xMax && vy >= yMin && vy <= yMax) {
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath();
+          ctx.arc(toX(vx), toY(vy), 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#b45309";
+          ctx.font = "600 10px Inter, sans-serif";
+          ctx.fillText(`V(${vx.toFixed(1)}, ${vy.toFixed(1)})`, toX(vx) + 6, toY(vy) - 6);
+        }
+
+        // Plot Real Roots
+        let rootStr = "Complex";
+        if (D >= 0) {
+          const r1 = (-b - Math.sqrt(D)) / (2 * a);
+          const r2 = (-b + Math.sqrt(D)) / (2 * a);
+          const lo = Math.min(r1, r2), hi = Math.max(r1, r2);
+          rootStr = D === 0 ? `${lo.toFixed(2)} (equal)` : `${lo.toFixed(2)}, ${hi.toFixed(2)}`;
+
+          [lo, hi].forEach(r => {
+            if (r >= xMin && r <= xMax) {
+              ctx.fillStyle = "#10b981";
+              ctx.beginPath();
+              ctx.arc(toX(r), toY(0), 5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          // Location of roots badges
+          if (Math.abs(fk) < 1e-6) {
+            badges.push({ text: `One root equals k (${k})`, color: "bg-indigo-100 text-indigo-800 border-indigo-200" });
+          } else if (a * fk < 0) {
+            badges.push({ text: "k lies strictly between roots (a·f(k) < 0)", color: "bg-emerald-100 text-emerald-800 border-emerald-200" });
+          } else if (vx > k) {
+            badges.push({ text: "Both roots > k (D≥0, Vertex>k, a·f(k)>0)", color: "bg-indigo-100 text-indigo-800 border-indigo-200" });
+          } else if (vx < k) {
+            badges.push({ text: "Both roots < k (D≥0, Vertex<k, a·f(k)>0)", color: "bg-indigo-100 text-indigo-800 border-indigo-200" });
+          }
+        } else {
+          if (a > 0) {
+            badges.push({ text: "Always Positive (a > 0, D < 0)", color: "bg-emerald-100 text-emerald-800 border-emerald-200" });
+          } else {
+            badges.push({ text: "Always Negative (a < 0, D < 0)", color: "bg-rose-100 text-rose-800 border-rose-200" });
+          }
+        }
+
+        metricsEl.innerHTML = `
+          <div>D = ${D.toFixed(2)}</div>
+          <div>f(${k}) = ${fk.toFixed(2)}</div>
+          <div>Vertex: (${vx.toFixed(2)}, ${vy.toFixed(2)})</div>
+          <div>Roots: ${rootStr}</div>
+        `;
+      }
+
+      document.getElementById("lab-badges").innerHTML = badges.map(b =>
+        `<span class="px-3 py-1 rounded-full text-xs font-semibold border ${b.color}">${b.text}</span>`
+      ).join("");
+    }
+
+    /* =====================================================================
+       7. PRACTICE ARENA (50 ORIGINAL QUESTIONS — NO PYQs)
+       ===================================================================== */
+    function startTimer() {
+      stopTimer();
+      currentQSeconds = 0;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        sessionSeconds++;
+        if (!state.practiceAttempts[state.currentQId]) {
+          currentQSeconds++;
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      const att = state.practiceAttempts[state.currentQId];
+      const sec = att ? att.timeSec : currentQSeconds;
+      const el = document.getElementById("question-timer");
+      const sEl = document.getElementById("session-timer");
+      if (el) el.textContent = formatMMSS(sec);
+      if (sEl) sEl.textContent = formatMMSS(sessionSeconds);
+    }
+
+    function getPracticeScore() {
+      return Object.values(state.practiceAttempts).reduce((acc, a) => acc + (a.score || 0), 0);
+    }
+
+    function updateScoreDisplays() {
+      const sc = getPracticeScore();
+      const hEl = document.getElementById("header-score-val");
+      const aEl = document.getElementById("arena-score");
+      if (hEl) hEl.textContent = sc > 0 ? `+${sc}` : sc;
+      if (aEl) aEl.textContent = sc > 0 ? `+${sc}` : sc;
+    }
+
+    function applyPracticeFilters() {
+      const diff = document.getElementById("filter-difficulty").value;
+      const fmt = document.getElementById("filter-format").value;
+      const sub = document.getElementById("filter-subtopic").value;
+
+      state.filteredIds = PRACTICE_QUESTIONS.filter(q =>
+        (diff === "All" || q.difficulty === diff) &&
+        (fmt === "All" || q.format === fmt) &&
+        (sub === "All" || q.subtopic === sub)
+      ).map(q => q.id);
+
+      if (state.filteredIds.length > 0 && !state.filteredIds.includes(state.currentQId)) {
+        state.currentQId = state.filteredIds[0];
+      }
+      renderPracticeArena();
+      startTimer();
+    }
+
+    function resetPracticeFilters() {
+      document.getElementById("filter-difficulty").value = "All";
+      document.getElementById("filter-format").value = "All";
+      document.getElementById("filter-subtopic").value = "All";
+      applyPracticeFilters();
+    }
+
+    function jumpToQuestion(qId) {
+      state.currentQId = qId;
+      if (!state.filteredIds.includes(qId)) {
+        resetPracticeFilters();
+        state.currentQId = qId;
+      }
+      renderPracticeArena();
+      startTimer();
+    }
+
+    function getDiffBadgeClass(diff) {
+      if (diff === "Easy") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      if (diff === "Medium") return "bg-amber-50 text-amber-700 border-amber-200";
+      if (diff === "Hard") return "bg-orange-50 text-orange-700 border-orange-200";
+      return "bg-rose-50 text-rose-700 border-rose-200";
+    }
+
+    function renderPracticeArena() {
+      updateScoreDisplays();
+      const paletteEl = document.getElementById("question-palette");
+      const containerEl = document.getElementById("question-container");
+      document.getElementById("palette-count").textContent = `${state.filteredIds.length} Qs`;
+
+      // Render 50-Question Palette
+      paletteEl.innerHTML = state.filteredIds.map(id => {
+        const att = state.practiceAttempts[id];
+        const isCurrent = id === state.currentQId;
+        const isReview = state.markedForReview[id];
+        let bg = "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        if (att) {
+          bg = att.isCorrect ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+        } else if (isReview) {
+          bg = "bg-purple-500 text-white";
+        }
+        const ring = isCurrent ? "ring-2 ring-indigo-600 ring-offset-1" : "";
+        return `<button onclick="jumpToQuestion(${id})" class="h-9 rounded-lg font-mono text-xs font-bold transition ${bg} ${ring}">${id}</button>`;
+      }).join("");
+
+      if (state.filteredIds.length === 0) {
+        containerEl.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <p class="text-slate-600 font-medium">No practice questions match the selected filters.</p>
+            <button onclick="resetPracticeFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = PRACTICE_QUESTIONS.find(x => x.id === state.currentQId);
+      const att = state.practiceAttempts[q.id];
+      const draft = state.drafts[q.id];
+      const isReview = !!state.markedForReview[q.id];
+
+      // Build Input UI based on Format
+      let inputHTML = "";
+      if (q.format === "SCQ" || q.format === "Paragraph") {
+        const selected = att ? att.answer : (draft || "");
+        inputHTML = `<div class="space-y-2.5">
+          ${q.options.map(opt => {
+            const isSel = selected === opt.key;
+            let style = "border-slate-200 bg-white hover:bg-slate-50";
+            if (att) {
+              if (opt.key === q.correct) style = "border-emerald-500 bg-emerald-50/70";
+              else if (isSel && !att.isCorrect) style = "border-rose-500 bg-rose-50/70";
+            } else if (isSel) {
+              style = "border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600";
+            }
+            return `
+              <button ${att ? "disabled" : ""} onclick="selectSCQ(${q.id}, '${opt.key}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${style}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSel ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">${opt.key}</span>
+                <span class="text-sm text-slate-800">${opt.text}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>`;
+      } else if (q.format === "MCQ") {
+        const selected = att ? att.answer : (draft || []);
+        inputHTML = `<div class="space-y-2.5">
+          ${q.options.map(opt => {
+            const isSel = selected.includes(opt.key);
+            let style = "border-slate-200 bg-white hover:bg-slate-50";
+            if (att) {
+              if (q.correct.includes(opt.key)) style = "border-emerald-500 bg-emerald-50/70";
+              else if (isSel) style = "border-rose-500 bg-rose-50/70";
+            } else if (isSel) {
+              style = "border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600";
+            }
+            return `
+              <button ${att ? "disabled" : ""} onclick="toggleMCQ(${q.id}, '${opt.key}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${style}">
+                <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border ${isSel ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-300 text-slate-500'}">${isSel ? '✓' : opt.key}</span>
+                <span class="text-sm text-slate-800">${opt.text}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>`;
+      } else if (q.format === "Numerical") {
+        const val = att ? att.answer : (draft || "");
+        inputHTML = `
+          <div class="max-w-xs space-y-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Enter Numerical / Integer Answer</label>
+            <input id="num-input-${q.id}" type="text" inputmode="decimal" ${att ? "disabled" : ""} value="${val}"
+              oninput="state.drafts[${q.id}] = this.value.trim()"
+              placeholder="e.g. 3"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100" />
+          </div>
+        `;
+      } else if (q.format === "Matrix Match") {
+        const sel = att ? att.answer : (draft || { P: "", Q: "", R: "", S: "" });
+        inputHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+            <div class="space-y-2">
+              <div class="font-bold text-slate-700 text-xs uppercase">Column I</div>
+              ${q.matrixLeft.map(m => `<div class="p-2 bg-white rounded-lg border border-slate-200"><strong>(${m.key})</strong> ${m.text}</div>`).join("")}
+            </div>
+            <div class="space-y-2">
+              <div class="font-bold text-slate-700 text-xs uppercase">Column II</div>
+              ${q.matrixRight.map(m => `<div class="p-2 bg-white rounded-lg border border-slate-200"><strong>(${m.key})</strong> ${m.text}</div>`).join("")}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            ${["P", "Q", "R", "S"].map(k => `
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-700">Match (${k}) &rarr;</label>
+                <select ${att ? "disabled" : ""} onchange="setMatrix(${q.id}, '${k}', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                  <option value="">Select</option>
+                  ${["1", "2", "3", "4"].map(v => `<option value="${v}" ${sel[k] === v ? "selected" : ""}>(${v})</option>`).join("")}
+                </select>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      // Feedback & Diagnostics HTML (if submitted)
+      let feedbackHTML = "";
+      if (att) {
+        feedbackHTML = `
+          <div class="space-y-4 pt-4 border-t border-slate-200">
+            ${att.isCorrect ? `
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-emerald-800 text-sm">Correct Answer! (+4 Marks)</div>
+                  <div class="text-xs text-emerald-700 mt-0.5">Solved in ${att.timeSec}s &bull; Keep up the accuracy!</div>
+                </div>
+                <span class="text-2xl">🎯</span>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-rose-800 text-sm">Incorrect (-1 Mark) &mdash; What Went Wrong?</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">${att.mistakeCategory}</span>
+                </div>
+                <p class="text-sm text-rose-900">${att.mistakeMsg}</p>
+              </div>
+            `}
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+              <div class="font-bold text-slate-900">Step-by-Step Solution</div>
+              <div class="text-slate-700 leading-relaxed">${q.solution}</div>
+              <div class="pt-2 mt-2 border-t border-slate-200 text-xs text-indigo-800 bg-indigo-50/70 p-2.5 rounded-lg">
+                <strong>Course Correction Tip:</strong> ${q.tip}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const currIdx = state.filteredIds.indexOf(q.id);
+      const prevId = currIdx > 0 ? state.filteredIds[currIdx - 1] : null;
+      const nextId = currIdx < state.filteredIds.length - 1 ? state.filteredIds[currIdx + 1] : null;
+
+      containerEl.innerHTML = `
+        <!-- Metadata Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono font-bold text-slate-900 text-sm">Q${q.id}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getDiffBadgeClass(q.difficulty)}">${q.difficulty}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${q.format}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">${q.subtopic}</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-white">${q.source}</span>
+            <span class="font-mono font-semibold text-slate-500">${q.marks}</span>
+          </div>
+        </div>
+
+        <!-- Optional Paragraph Passage -->
+        ${q.passage ? `<div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 text-sm text-slate-800">${q.passage}</div>` : ""}
+
+        <!-- Question Stem -->
+        <div class="text-slate-900 text-base leading-relaxed font-medium">${q.stem}</div>
+
+        <!-- Options / Input -->
+        ${inputHTML}
+
+        <!-- Hint Box -->
+        <div id="hint-box-${q.id}" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+          <strong>Hint:</strong> ${q.hint}
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="document.getElementById('hint-box-${q.id}').classList.toggle('hidden')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
+              💡 Toggle Hint
+            </button>
+            <button onclick="toggleReview(${q.id})" class="px-3 py-2 rounded-xl text-xs font-semibold transition ${isReview ? 'bg-purple-600 text-white' : 'bg-purple-50 hover:bg-purple-100 text-purple-700'}">
+              ${isReview ? '★ Marked for Review' : '☆ Mark for Review'}
+            </button>
+            ${!att ? `<button onclick="clearDraft(${q.id})" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Clear</button>` : ""}
+          </div>
+
+          <div class="flex items-center gap-2">
+            ${prevId ? `<button onclick="jumpToQuestion(${prevId})" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50 text-slate-700">← Prev</button>` : ""}
+            ${!att ? `<button onclick="submitAnswer(${q.id})" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">Submit Answer</button>` : ""}
+            ${nextId ? `<button onclick="jumpToQuestion(${nextId})" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white">Next →</button>` : ""}
+          </div>
+        </div>
+
+        ${feedbackHTML}
+      `;
+
+      renderMath(containerEl);
+      updateTimerDisplay();
+    }
+
+    function selectSCQ(qId, key) {
+      state.drafts[qId] = key;
+      renderPracticeArena();
+    }
+
+    function toggleMCQ(qId, key) {
+      const arr = Array.isArray(state.drafts[qId]) ? [...state.drafts[qId]] : [];
+      const idx = arr.indexOf(key);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(key);
+      state.drafts[qId] = arr.sort();
+      renderPracticeArena();
+    }
+
+    function setMatrix(qId, row, val) {
+      if (!state.drafts[qId]) state.drafts[qId] = { P: "", Q: "", R: "", S: "" };
+      state.drafts[qId][row] = val;
+    }
+
+    function clearDraft(qId) {
+      delete state.drafts[qId];
+      renderPracticeArena();
+    }
+
+    function toggleReview(qId) {
+      if (state.markedForReview[qId]) delete state.markedForReview[qId];
+      else state.markedForReview[qId] = true;
+      saveState();
+      renderPracticeArena();
+    }
+
+    function submitAnswer(qId) {
+      const q = PRACTICE_QUESTIONS.find(x => x.id === qId);
+      const ans = state.drafts[qId];
+
+      if (
+        !ans ||
+        (Array.isArray(ans) && ans.length === 0) ||
+        (q.format === "Matrix Match" && ["P", "Q", "R", "S"].some(k => !ans[k]))
+      ) {
+        showToast("Please select or enter an answer before submitting.");
+        return;
+      }
+
+      const result = evaluateQuestion(q, ans, Math.max(currentQSeconds, 5));
+      state.practiceAttempts[qId] = result;
+      saveState();
+      renderPracticeArena();
+      showToast(result.isCorrect ? "Correct! +4 Marks" : "Incorrect (-1). Check Mistake Diagnostics!");
+    }
+
+    function evaluateQuestion(q, ans, timeSec) {
+      let isCorrect = false;
+      let mistakeCategory = "Conceptual Gap";
+      let mistakeMsg = "Review the step-by-step solution below to identify the missing step.";
+
+      if (q.format === "SCQ" || q.format === "Paragraph") {
+        isCorrect = ans === q.correct;
+        if (!isCorrect && q.trapMap && q.trapMap[ans]) {
+          mistakeCategory = q.trapMap[ans].category;
+          mistakeMsg = q.trapMap[ans].msg;
+        }
+      } else if (q.format === "Numerical") {
+        isCorrect = parseFloat(ans) === parseFloat(q.correct);
+        if (!isCorrect && q.trapMap && q.trapMap[String(ans)]) {
+          mistakeCategory = q.trapMap[String(ans)].category;
+          mistakeMsg = q.trapMap[String(ans)].msg;
+        }
+      } else if (q.format === "MCQ") {
+        const sortedUser = [...ans].sort().join(",");
+        const sortedCorr = [...q.correct].sort().join(",");
+        isCorrect = sortedUser === sortedCorr;
+        if (!isCorrect) {
+          const wrongPicked = ans.find(k => !q.correct.includes(k));
+          if (wrongPicked && q.trapMap && q.trapMap[wrongPicked]) {
+            mistakeCategory = q.trapMap[wrongPicked].category;
+            mistakeMsg = q.trapMap[wrongPicked].msg;
+          } else {
+            mistakeCategory = "Incomplete Selection";
+            mistakeMsg = `You missed one or more correct options. Correct set: (${q.correct.join(", ")}).`;
+          }
+        }
+      } else if (q.format === "Matrix Match") {
+        isCorrect = ["P", "Q", "R", "S"].every(k => ans[k] === q.correct[k]);
+        if (!isCorrect && q.trapMap && q.trapMap.DEFAULT) {
+          mistakeCategory = q.trapMap.DEFAULT.category;
+          mistakeMsg = q.trapMap.DEFAULT.msg;
+        }
+      }
+
+      return {
+        answer: ans,
+        isCorrect,
+        score: isCorrect ? 4 : -1,
+        timeSec,
+        mistakeCategory: isCorrect ? null : mistakeCategory,
+        mistakeMsg: isCorrect ? null : mistakeMsg
+      };
+    }
+
+    /* =====================================================================
+       8. PYQ & EXAM VAULT + DEDICATED PYQ SOLVER MODAL (COMPLETELY SEPARATE)
+       ===================================================================== */
+    function renderPYQVault() {
+      const exam = document.getElementById("pyq-exam-filter").value;
+      const year = document.getElementById("pyq-year-filter").value;
+      const diff = document.getElementById("pyq-diff-filter").value;
+
+      const list = PYQ_QUESTIONS.filter(q =>
+        (exam === "All" || q.examGroup === exam) &&
+        (year === "All" || q.year === year) &&
+        (diff === "All" || q.difficulty === diff)
+      );
+
+      const grid = document.getElementById("pyq-grid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 bg-white rounded-2xl border border-slate-200">No PYQ questions match these filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(q => {
+        const att = state.pyqAttempts[q.id];
+        const statusBadge = att
+          ? (att.isCorrect
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Solved (+4)</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">Wrong (-1)</span>`)
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">Unattempted</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-indigo-300 transition">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">${q.source}</span>
+                ${statusBadge}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getDiffBadgeClass(q.difficulty)}">${q.difficulty}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700">${q.subtopic}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${q.format}</span>
+              </div>
+              <p class="text-sm text-slate-800 line-clamp-3">${q.stem}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <span class="text-xs font-mono text-slate-400">${q.id} &bull; ${q.marks}</span>
+              <button onclick="openPYQModal('${q.id}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                ${att ? 'Review Solution' : 'Solve Now →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderMath(grid);
+    }
+
+    function openPYQModal(pyqId) {
+      state.activePYQId = pyqId;
+      renderPYQModal();
+      const modal = document.getElementById("pyq-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePYQModal() {
+      const modal = document.getElementById("pyq-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      state.activePYQId = null;
+      renderPYQVault();
+    }
+
+    function renderPYQModal() {
+      const q = PYQ_QUESTIONS.find(x => x.id === state.activePYQId);
+      if (!q) return;
+      document.getElementById("pyq-modal-title").textContent = `${q.source} • ${q.subtopic}`;
+
+      const att = state.pyqAttempts[q.id];
+      const draft = state.pyqDrafts[q.id];
+      let inputHTML = "";
+
+      if (q.format === "SCQ") {
+        const selected = att ? att.answer : (draft || "");
+        inputHTML = `<div class="space-y-2">
+          ${q.options.map(opt => {
+            const isSel = selected === opt.key;
+            let style = "border-slate-200 bg-white hover:bg-slate-50";
+            if (att) {
+              if (opt.key === q.correct) style = "border-emerald-500 bg-emerald-50/70";
+              else if (isSel && !att.isCorrect) style = "border-rose-500 bg-rose-50/70";
+            } else if (isSel) style = "border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600";
+            return `
+              <button ${att ? "disabled" : ""} onclick="state.pyqDrafts['${q.id}']='${opt.key}'; renderPYQModal();" class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${style}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSel ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">${opt.key}</span>
+                <span class="text-sm text-slate-800">${opt.text}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>`;
+      } else if (q.format === "MCQ") {
+        const selected = att ? att.answer : (draft || []);
+        inputHTML = `<div class="space-y-2">
+          ${q.options.map(opt => {
+            const isSel = selected.includes(opt.key);
+            let style = "border-slate-200 bg-white hover:bg-slate-50";
+            if (att) {
+              if (q.correct.includes(opt.key)) style = "border-emerald-500 bg-emerald-50/70";
+              else if (isSel) style = "border-rose-500 bg-rose-50/70";
+            } else if (isSel) style = "border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600";
+            return `
+              <button ${att ? "disabled" : ""} onclick="togglePYQMCQ('${q.id}', '${opt.key}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${style}">
+                <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border ${isSel ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-300 text-slate-500'}">${isSel ? '✓' : opt.key}</span>
+                <span class="text-sm text-slate-800">${opt.text}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>`;
+      } else if (q.format === "Numerical") {
+        const val = att ? att.answer : (draft || "");
+        inputHTML = `
+          <div class="max-w-xs space-y-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase">Enter Numerical Answer</label>
+            <input type="text" inputmode="decimal" ${att ? "disabled" : ""} value="${val}"
+              oninput="state.pyqDrafts['${q.id}'] = this.value.trim()"
+              placeholder="e.g. 3"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100" />
+          </div>
+        `;
+      } else if (q.format === "Matrix Match") {
+        const sel = att ? att.answer : (draft || { P: "", Q: "", R: "", S: "" });
+        inputHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+            <div class="space-y-1.5">
+              <div class="font-bold text-slate-700 text-xs uppercase">Column I</div>
+              ${q.matrixLeft.map(m => `<div class="p-2 bg-white rounded-lg border border-slate-200"><strong>(${m.key})</strong> ${m.text}</div>`).join("")}
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-bold text-slate-700 text-xs uppercase">Column II</div>
+              ${q.matrixRight.map(m => `<div class="p-2 bg-white rounded-lg border border-slate-200"><strong>(${m.key})</strong> ${m.text}</div>`).join("")}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            ${["P", "Q", "R", "S"].map(k => `
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-700">Match (${k}) &rarr;</label>
+                <select ${att ? "disabled" : ""} onchange="setPYQMatrix('${q.id}', '${k}', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                  <option value="">Select</option>
+                  ${["1", "2", "3", "4"].map(v => `<option value="${v}" ${sel[k] === v ? "selected" : ""}>(${v})</option>`).join("")}
+                </select>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      const body = document.getElementById("pyq-modal-body");
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getDiffBadgeClass(q.difficulty)}">${q.difficulty}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${q.format}</span>
+          <span class="font-mono text-xs font-semibold text-slate-500 ml-auto">${q.marks}</span>
+        </div>
+        <div class="text-base font-medium text-slate-900 leading-relaxed">${q.stem}</div>
+        ${inputHTML}
+        <div id="pyq-hint-${q.id}" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+          <strong>Hint:</strong> ${q.hint}
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="document.getElementById('pyq-hint-${q.id}').classList.toggle('hidden')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800">
+            💡 Toggle Hint
+          </button>
+          ${!att ? `<button onclick="submitPYQAnswer('${q.id}')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">Submit PYQ Answer</button>` : `<button onclick="closePYQModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">Done</button>`}
+        </div>
+        ${att ? `
+          <div class="space-y-3 pt-4 border-t border-slate-200">
+            ${att.isCorrect
+              ? `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-800">Correct! (+4 Marks)</div>`
+              : `<div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+                  <div class="font-bold text-rose-800 text-sm">Incorrect (-1 Mark) &mdash; ${att.mistakeCategory}</div>
+                  <div class="text-sm text-rose-900">${att.mistakeMsg}</div>
+                </div>`}
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+              <div class="font-bold text-slate-900">Step-by-Step Solution</div>
+              <div class="text-slate-700">${q.solution}</div>
+              <div class="pt-2 border-t border-slate-200 text-xs text-indigo-800 bg-indigo-50/70 p-2.5 rounded-lg">
+                <strong>Exam Tip:</strong> ${q.tip}
+              </div>
+            </div>
+          </div>
+        ` : ""}
+      `;
+      renderMath(body);
+    }
+
+    function togglePYQMCQ(pyqId, key) {
+      const arr = Array.isArray(state.pyqDrafts[pyqId]) ? [...state.pyqDrafts[pyqId]] : [];
+      const idx = arr.indexOf(key);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(key);
+      state.pyqDrafts[pyqId] = arr.sort();
+      renderPYQModal();
+    }
+
+    function setPYQMatrix(pyqId, row, val) {
+      if (!state.pyqDrafts[pyqId]) state.pyqDrafts[pyqId] = { P: "", Q: "", R: "", S: "" };
+      state.pyqDrafts[pyqId][row] = val;
+    }
+
+    function submitPYQAnswer(pyqId) {
+      const q = PYQ_QUESTIONS.find(x => x.id === pyqId);
+      const ans = state.pyqDrafts[pyqId];
+      if (!ans || (Array.isArray(ans) && ans.length === 0) || (q.format === "Matrix Match" && ["P","Q","R","S"].some(k => !ans[k]))) {
+        showToast("Please select or enter an answer first.");
+        return;
+      }
+      const res = evaluateQuestion(q, ans, 60);
+      state.pyqAttempts[pyqId] = res;
+      saveState();
+      renderPYQModal();
+      showToast(res.isCorrect ? "PYQ Solved! +4 Marks" : "Incorrect (-1). Review the diagnostics.");
+    }
+
+    /* =====================================================================
+       9. PERFORMANCE INSIGHTS & COURSE CORRECTION (SCOPED)
+       ===================================================================== */
+    function setInsightsScope(scope) {
+      state.insightsScope = scope;
+      renderInsights();
+    }
+
+    function loadSampleProgress() {
+      state.practiceAttempts = {
+        1: { answer: "A", isCorrect: true, score: 4, timeSec: 40 },
+        2: { answer: "B", isCorrect: false, score: -1, timeSec: 55, mistakeCategory: "Degenerate Case (a=0)", mistakeMsg: "Forgot a ≠ 0." },
+        3: { answer: "5", isCorrect: true, score: 4, timeSec: 35 },
+        4: { answer: "B", isCorrect: false, score: -1, timeSec: 62, mistakeCategory: "Sign Error", mistakeMsg: "Sign error in sum of roots." },
+        15: { answer: "A", isCorrect: true, score: 4, timeSec: 70 },
+        18: { answer: ["A", "C"], isCorrect: true, score: 4, timeSec: 95 },
+        26: { answer: "2", isCorrect: false, score: -1, timeSec: 50, mistakeCategory: "Extraneous Root", mistakeMsg: "Forgot to reject x = -2." },
+        31: { answer: ["A", "B"], isCorrect: false, score: -1, timeSec: 135, mistakeCategory: "Boundary Condition Miss", mistakeMsg: "Included strict boundary a=2." },
+        32: { answer: "4", isCorrect: true, score: 4, timeSec: 88 },
+        43: { answer: "22", isCorrect: true, score: 4, timeSec: 120 },
+        44: { answer: ["A", "B"], isCorrect: true, score: 4, timeSec: 110 }
+      };
+      state.pyqAttempts = {
+        "PYQ-1": { answer: "D", isCorrect: true, score: 4, timeSec: 60 },
+        "PYQ-3": { answer: "3", isCorrect: true, score: 4, timeSec: 90 },
+        "PYQ-4": { answer: ["A", "B"], isCorrect: false, score: -1, timeSec: 120, mistakeCategory: "Boundary Condition Miss", mistakeMsg: "Included a=2." }
+      };
+      saveState();
+      updateScoreDisplays();
+      renderInsights();
+      showToast("Sample progress loaded for both Practice Arena & PYQ Vault!");
+    }
+
+    function resetAllProgress() {
+      state.practiceAttempts = {};
+      state.pyqAttempts = {};
+      state.markedForReview = {};
+      state.drafts = {};
+      state.pyqDrafts = {};
+      saveState();
+      updateScoreDisplays();
+      renderInsights();
+      showToast("All progress reset.");
+    }
+
+    function jumpToTheorySection(anchorId) {
+      switchTab("theory");
+      setTimeout(() => {
+        const el = document.getElementById(anchorId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+
+    function renderInsights() {
+      const isPractice = state.insightsScope === "practice";
+      const bank = isPractice ? PRACTICE_QUESTIONS : PYQ_QUESTIONS;
+      const attemptsMap = isPractice ? state.practiceAttempts : state.pyqAttempts;
+
+      // Update scope buttons
+      const btnP = document.getElementById("scope-practice");
+      const btnQ = document.getElementById("scope-pyq");
+      if (btnP && btnQ) {
+        btnP.className = `px-3 py-1.5 rounded-lg transition ${isPractice ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}`;
+        btnQ.className = `px-3 py-1.5 rounded-lg transition ${!isPractice ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}`;
+      }
+
+      const attemptsArr = Object.entries(attemptsMap);
+      const totalAttempted = attemptsArr.length;
+      const totalCorrect = attemptsArr.filter(([, a]) => a.isCorrect).length;
+      const totalScore = attemptsArr.reduce((acc, [, a]) => acc + (a.score || 0), 0);
+      const accuracy = totalAttempted ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+      const avgTime = totalAttempted
+        ? Math.round(attemptsArr.reduce((acc, [, a]) => acc + (a.timeSec || 0), 0) / totalAttempted)
+        : 0;
+
+      // 1. KPI Cards
+      document.getElementById("insights-kpis").innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">${isPractice ? 'Practice' : 'PYQ'} JEE Score</div>
+          <div class="text-2xl font-extrabold font-mono mt-1 ${totalScore >= 0 ? 'text-indigo-600' : 'text-rose-600'}">${totalScore > 0 ? '+' + totalScore : totalScore}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Max possible: +${bank.length * 4}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Overall Accuracy</div>
+          <div class="text-2xl font-extrabold font-mono mt-1 text-emerald-600">${accuracy}%</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${totalCorrect} correct / ${totalAttempted - totalCorrect} wrong</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Attempted</div>
+          <div class="text-2xl font-extrabold font-mono mt-1 text-slate-900">${totalAttempted} / ${bank.length}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${Math.round((totalAttempted / bank.length) * 100)}% coverage</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Avg. Time / Q</div>
+          <div class="text-2xl font-extrabold font-mono mt-1 text-amber-600">${avgTime}s</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Target: &lt;120s for JEE Main</div>
+        </div>
+      `;
+
+      // 2. Difficulty Breakdown
+      const diffs = ["Easy", "Medium", "Hard", "Advanced"];
+      document.getElementById("insights-difficulty").innerHTML = diffs.map(d => {
+        const qs = bank.filter(q => q.difficulty === d);
+        const atts = qs.map(q => attemptsMap[q.id]).filter(Boolean);
+        const corr = atts.filter(a => a.isCorrect).length;
+        const pct = atts.length ? Math.round((corr / atts.length) * 100) : 0;
+        const sc = atts.reduce((s, a) => s + a.score, 0);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">${d} (${atts.length}/${qs.length} attempted)</span>
+              <span class="font-mono text-slate-600">${pct}% &bull; Score: ${sc > 0 ? '+' + sc : sc}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 3. Subtopic Mastery
+      const subtopics = ["Vieta's Formulas", "Nature of Roots", "Location of Roots", "Common Roots", "Newton's Sums", "Graph & Inequalities"];
+      document.getElementById("insights-subtopic").innerHTML = subtopics.map(sub => {
+        const qs = bank.filter(q => q.subtopic === sub);
+        const atts = qs.map(q => attemptsMap[q.id]).filter(Boolean);
+        const corr = atts.filter(a => a.isCorrect).length;
+        const pct = atts.length ? Math.round((corr / atts.length) * 100) : 0;
+        const barColor = pct >= 75 ? "bg-emerald-500" : pct >= 40 ? "bg-amber-500" : "bg-rose-500";
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">${sub}</span>
+              <span class="font-mono text-slate-500">${corr}/${atts.length} correct</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${atts.length ? barColor : 'bg-slate-200'} rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 4. Mistake Pattern Radar
+      const mistakeCounts = {};
+      attemptsArr.forEach(([, a]) => {
+        if (!a.isCorrect && a.mistakeCategory) {
+          mistakeCounts[a.mistakeCategory] = (mistakeCounts[a.mistakeCategory] || 0) + 1;
+        }
+      });
+
+      const adviceMap = {
+        "Boundary Condition Miss": {
+          tip: "Always test boundary values ($f(k)=0$, $D=0$) explicitly when the question says 'strictly' vs 'at least'.",
+          actionLabel: "Open Parabola Lab",
+          action: "jumpToTheorySection('theory-lab')"
+        },
+        "Degenerate Case (a=0)": {
+          tip: "Whenever a parameter multiplies $x^2$, check $a = 0$ separately before applying quadratic formulas.",
+          actionLabel: "Review Traps Checklist",
+          action: "jumpToTheorySection('theory-traps')"
+        },
+        "Extraneous Root": {
+          tip: "Squaring radical equations can introduce invalid roots. Always verify roots in the original equation.",
+          actionLabel: "Review Traps Checklist",
+          action: "jumpToTheorySection('theory-traps')"
+        },
+        "Sign Error": {
+          tip: "Slow down on Vieta's sum ($-b/a$) and wavy-curve inequality signs. Write out the sign step explicitly.",
+          actionLabel: "Review Vieta's Formulas",
+          action: "jumpToTheorySection('theory-vieta')"
+        },
+        "Formula Recall": {
+          tip: "Revise symmetric identities and Newton's Sums recurrence before attempting timed drills.",
+          actionLabel: "Review Theory Cards",
+          action: "jumpToTheorySection('theory-foundations')"
+        }
+      };
+
+      const mistakeEntries = Object.entries(mistakeCounts).sort((a, b) => b[1] - a[1]);
+      const mistakesEl = document.getElementById("insights-mistakes");
+
+      if (mistakeEntries.length === 0) {
+        mistakesEl.innerHTML = `
+          <div class="col-span-full p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">
+            No mistake patterns recorded yet for this bank. Solve questions or click <strong>Load Sample Progress</strong> above to preview diagnostics.
+          </div>
+        `;
+      } else {
+        mistakesEl.innerHTML = mistakeEntries.map(([cat, count]) => {
+          const adv = adviceMap[cat] || {
+            tip: "Review the underlying concept and retry similar problems.",
+            actionLabel: "Go to Theory",
+            action: "switchTab('theory')"
+          };
+          return `
+            <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-rose-900 text-sm">${cat}</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-100 text-rose-800">${count}x</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">${adv.tip}</p>
+              </div>
+              <button onclick="${adv.action}" class="self-start text-xs font-semibold text-indigo-700 hover:text-indigo-900 underline">
+                ${adv.actionLabel} &rarr;
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    /* =====================================================================
+       10. INITIALIZATION
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateScoreDisplays();
+
+      // Bind parabola sliders
+      ["slider-a", "slider-b", "slider-c", "slider-k"].forEach(id => {
+        document.getElementById(id).addEventListener("input", drawParabola);
+      });
+      window.addEventListener("resize", () => {
+        if (state.activeTab === "theory") drawParabola();
+      });
+
+      // Default tab
+      switchTab("theory");
+
+      // Render KaTeX once scripts are ready
+      const waitForKatex = setInterval(() => {
+        if (typeof renderMathInElement === "function") {
+          clearInterval(waitForKatex);
+          renderMath(document.body);
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>
